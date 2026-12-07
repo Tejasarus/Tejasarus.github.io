@@ -1,9 +1,11 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Tejas Shah | Portfolio</title>
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/landing.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		
 	</head>
@@ -12,22 +14,46 @@
 		<!-- Wrapper -->
 			<div id="wrapper" class="fade-in">
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Tejas Shah's<br />Project Portfolio</h1>
-						<h2>tsha813@gmail.com | <a href="https://www.linkedin.com/in/tejass-sshah/">Linkedin</a> | <a href="https://github.com/Tejasarus">Github</a></a> | <a href="https://www.youtube.com/@tejasarus">YouTube</a></a></h2>
-						<ul class="actions">
-							
-					</div>
-							
-							
-					</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/tejass-sshah/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-							<li><a href="https://github.com/Tejasarus" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+				<header class="landing" id="home">
+					<img class="landing-board" src="images/landing-board.svg?v=3" alt="" />
+					<div class="landing-pointer-grid" aria-hidden="true"></div>
+
+					<nav class="landing-nav" aria-label="Portfolio">
+						<span class="landing-prompt" aria-hidden="true">$</span>
+						<ul>
+							<li><a href="#home" aria-current="page">/home</a></li>
+							<li><a href="#main">projects</a></li>
+							<li><span aria-disabled="true">photos</span></li>
+							<li><span aria-disabled="true">Keyboards</span></li>
+							<li><span aria-disabled="true">experience</span></li>
 						</ul>
 					</nav>
-				
+
+					<div class="landing-profile">
+						<h1><span class="landing-name">Tejas Shah</span></h1>
+						<p class="landing-role"><span aria-hidden="true">&gt; </span>Embedded Software Engineer at <a href="https://www.anduril.com/">Anduril</a><span aria-hidden="true"> &lt;</span></p>
+						<p class="landing-email"><a href="mailto:tsha813@gmail.com">tsha813@gmail.com</a></p>
+						<p class="landing-location">
+							<svg class="landing-pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+								<path d="M20 9c0 4.4-8 13-8 13S4 13.4 4 9a8 8 0 1 1 16 0Z" />
+								<circle cx="12" cy="9" r="2.7" />
+							</svg>
+							Los Angeles, CA
+						</p>
+						<ul class="landing-socials" aria-label="Social profiles">
+							<li><a href="https://github.com/Tejasarus" aria-label="GitHub"><span class="icon brands fa-github" aria-hidden="true"></span></a></li>
+							<li><a href="https://www.linkedin.com/in/tejass-sshah/" aria-label="LinkedIn"><span class="icon brands fa-linkedin" aria-hidden="true"></span></a></li>
+							<li><a href="https://www.youtube.com/@tejasarus" aria-label="YouTube"><span class="icon brands fa-youtube" aria-hidden="true"></span></a></li>
+						</ul>
+					</div>
+
+					<a class="landing-scroll" href="#main" aria-label="Scroll to projects">
+						<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="m3 8 9 9 9-9" />
+						</svg>
+					</a>
+				</header>
+
 				<!-- Main -->
 					<div id="main">
 						<!-- Posts -->
@@ -408,6 +434,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script src="assets/js/landing.js"></script>
 
 	</body>
 </html>

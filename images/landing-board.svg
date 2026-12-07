@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 713" preserveAspectRatio="none" fill="none">
+  <style>
+    .reference-corner { stroke: #e5ebf1; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+    .pulse {
+      stroke: #f5faff;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      /* The 116-unit pattern restarts with the dash outside the 100-unit trace. */
+      stroke-dasharray: 3 113;
+      filter: drop-shadow(0 0 4px #d1e7ff);
+      animation: current var(--cycle) linear infinite;
+      animation-delay: var(--phase);
+    }
+    .reference-corner .fade-pulse { stroke: url(#fade-upper-right); }
+    @keyframes current {
+      from { stroke-dashoffset: 8; }
+      to { stroke-dashoffset: -108; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+  </style>
+  <defs>
+    <linearGradient id="fade-upper-right" gradientUnits="userSpaceOnUse" x1="48" x2="98">
+      <stop stop-color="#e5ebf1" stop-opacity="0" />
+      <stop offset="1" stop-color="#e5ebf1" />
+    </linearGradient>
+    <rect id="corner-pin" width="12" height="21" rx="6" fill="#030405" />
+    <rect id="trace-component" x="-10" y="-21" width="20" height="42" rx="4" />
+    <path id="top-left-current" pathLength="100" d="M368 -12V164L339 193H129L112 210V263L122 273H174V335L129 380H30L-10 422" />
+    <path id="top-left-return" pathLength="100" d="M344 -12V148L324 168H98L39 227V337L-10 386" />
+    <path id="bottom-left-current" pathLength="100" d="M-12 13H73L130 70V180L187 237H308L360 289V335L317 378V490" />
+    <path id="bottom-left-return" pathLength="100" d="M-12 48H73L109 84V189L179 259H265L298 293V334L267 365H108" />
+    <path id="bottom-right-current" pathLength="100" d="M1581 39H1518L1448 107V231L1425 254H1374L1325 303H1254L1182 379V490" />
+    <path id="bottom-right-return" pathLength="100" d="M1199 490V389L1263 326H1333L1377 281H1454V350" />
+    <path id="upper-right-outer" pathLength="100" d="M188 -12V91L119 160H104L80 184H49" />
+    <path id="upper-right-middle" pathLength="100" d="M210 -12V102L113 199V278" />
+    <path id="upper-right-inner" pathLength="100" d="M238 -12V106L139 205V293L168 322H257L319 384H487" />
+    <path id="upper-right-branch" pathLength="100" d="M290 -10V138L348 196H383L419 232H487" />
+    <path id="top-left-resistor" pathLength="100" d="M320 -12V97L296 121H213L183 152H76L-10 242" />
+    <path id="upper-right-resistor" pathLength="100" d="M324 -10V129L342 147H487" />
+    <path id="upper-right-square" pathLength="100" d="M414 -10V93L438 117H487" />
+    <path id="upper-right-vertical-resistor" pathLength="100" d="M272 167H230L201 196V281H298L341 324H487" />
+    <path id="upper-right-horizontal-resistor" pathLength="100" d="M272 192H249L228 213V237H360L405 282H487" />
+    <path id="bottom-right-resistor" pathLength="100" d="M1581 132H1548L1517 162V302L1503 316V345" />
+  </defs>
+
+  <g class="reference-corner" transform="translate(884 0) scale(.795 .75)">
+    <use href="#upper-right-outer" stroke="url(#fade-upper-right)" />
+    <use href="#upper-right-middle" />
+    <use href="#upper-right-inner" />
+    <use href="#upper-right-branch" />
+    <use href="#upper-right-resistor" />
+    <use href="#upper-right-square" />
+    <use href="#upper-right-vertical-resistor" />
+    <use href="#upper-right-horizontal-resistor" />
+    <path d="M361 171H417V189L437 209H487" />
+    <use class="pulse fade-pulse" href="#upper-right-outer" style="--cycle: 7.2s; --phase: -0.7s" />
+    <use class="pulse" href="#upper-right-middle" style="--cycle: 6.6s; --phase: -4.4s" />
+    <use class="pulse" href="#upper-right-inner" style="--cycle: 8.3s; --phase: -7.5s" />
+    <use class="pulse" href="#upper-right-branch" style="--cycle: 5.6s; --phase: -2.5s" />
+    <use class="pulse" href="#upper-right-resistor" style="--cycle: 6.8s; --phase: -1.6s" />
+    <use class="pulse" href="#upper-right-square" style="--cycle: 6.4s; --phase: -4.1s" />
+    <use class="pulse" href="#upper-right-vertical-resistor" style="--cycle: 7.6s; --phase: -3.3s" />
+    <use class="pulse" href="#upper-right-horizontal-resistor" style="--cycle: 7.9s; --phase: -6.2s" />
+    <g fill="#030405">
+      <use href="#trace-component" x="290" y="72" />
+      <use href="#trace-component" x="324" y="72" />
+      <rect x="396" y="53" width="36" height="40" rx="6" />
+      <use href="#trace-component" x="201" y="252" />
+      <use href="#trace-component" transform="translate(293 237) rotate(90)" />
+      <circle cx="113" cy="278" r="7.5" />
+      <circle cx="272" cy="167" r="7.5" />
+      <circle cx="272" cy="192" r="7.5" />
+      <circle cx="361" cy="171" r="6.5" />
+    </g>
+  </g>
+
+  <g class="reference-corner" transform="scale(.74)">
+    <path d="M-10 208L59 139V72
+             M91 72V112L101 121H148
+             M114 39H320" />
+    <use href="#top-left-current" />
+    <use href="#top-left-return" />
+    <use href="#top-left-resistor" />
+    <use class="pulse" href="#top-left-current" style="--cycle: 6.4s; --phase: -2.7s" />
+    <use class="pulse" href="#top-left-return" style="--cycle: 7.5s; --phase: -5.4s" />
+    <use class="pulse" href="#top-left-resistor" style="--cycle: 7.2s; --phase: -3.9s" />
+    <rect x="52" y="55" width="13" height="25" rx="6" fill="#030405" />
+    <rect x="84" y="55" width="13" height="25" rx="6" fill="#030405" />
+    <rect x="34" y="14" width="80" height="47" rx="8" fill="#030405" />
+    <use href="#trace-component" transform="translate(246 121) rotate(90)" fill="#030405" />
+    <use href="#trace-component" transform="translate(145 273) rotate(90)" fill="#030405" />
+    <circle cx="148" cy="121" r="9" fill="#030405" />
+  </g>
+
+  <g class="reference-corner" transform="translate(0 326) scale(.804)">
+    <use href="#bottom-left-current" />
+    <use href="#bottom-left-return" />
+    <path d="M-12 76H65L86 97V196L170 280H253L271 298V327L254 344H108
+             M108 301H232M108 323H232
+             M108 386H218L262 430V490
+             M108 405H173L202 434V490" />
+    <use class="pulse" href="#bottom-left-current" style="--cycle: 8.1s; --phase: -2.5s" />
+    <use class="pulse" href="#bottom-left-return" style="--cycle: 7.4s; --phase: -6.6s" />
+    <g transform="translate(8 261)">
+      <use href="#corner-pin" /><use href="#corner-pin" x="21" />
+      <use href="#corner-pin" x="42" /><use href="#corner-pin" x="63" />
+      <use href="#corner-pin" y="158" /><use href="#corner-pin" x="21" y="158" />
+      <use href="#corner-pin" x="42" y="158" /><use href="#corner-pin" x="63" y="158" />
+    </g>
+    <g transform="translate(118 295) rotate(90)">
+      <use href="#corner-pin" /><use href="#corner-pin" x="21" />
+      <use href="#corner-pin" x="42" /><use href="#corner-pin" x="63" />
+      <use href="#corner-pin" x="84" /><use href="#corner-pin" x="104" />
+    </g>
+    <rect x="-30" y="282" width="128" height="137" rx="8" fill="#030405" />
+    <rect x="-31" y="292" width="119" height="118" rx="4" />
+    <circle cx="232" cy="301" r="6" fill="#030405" />
+    <circle cx="232" cy="323" r="6" fill="#030405" />
+
+    <use href="#bottom-right-current" />
+    <use href="#bottom-right-return" />
+    <use href="#bottom-right-resistor" />
+    <path d="M1581 97H1497L1478 116V339
+             M1581 72H1523
+             M1430 345V326L1418 313H1377L1232 457V490
+             M1420 375H1348L1259 462V490
+             M1430 406V422L1425 427H1361L1327 461V490
+             M1454 406V437L1445 446H1392L1375 463V490
+             M1478 406V447L1460 465V490
+             M1503 405V416L1514 427H1581
+             M1060 490V457L1111 406H1182" />
+    <use class="pulse" href="#bottom-right-current" style="--cycle: 7.8s; --phase: -3.2s" />
+    <use class="pulse" href="#bottom-right-return" style="--cycle: 8.8s; --phase: -2s" />
+    <use class="pulse" href="#bottom-right-resistor" style="--cycle: 6.7s; --phase: -3.5s" />
+    <g transform="translate(1424 338)">
+      <use href="#corner-pin" /><use href="#corner-pin" x="24" />
+      <use href="#corner-pin" x="48" /><use href="#corner-pin" x="73" />
+      <use href="#corner-pin" y="57" /><use href="#corner-pin" x="24" y="57" />
+      <use href="#corner-pin" x="48" y="57" /><use href="#corner-pin" x="73" y="57" />
+    </g>
+    <rect x="1416" y="357" width="103" height="43" rx="4" fill="#030405" />
+    <use href="#trace-component" x="1517" y="239" fill="#030405" />
+    <circle cx="1523" cy="72" r="6" fill="#030405" />
+  </g>
+
+</svg>
