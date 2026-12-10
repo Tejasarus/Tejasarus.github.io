@@ -1,0 +1,32 @@
+﻿* { box-sizing: border-box; }
+body { margin: 0; background: #102022; color: #e8fffb; font: 1rem system-ui, sans-serif; }
+main { width: min(100% - 2rem, 100rem); margin: 1rem auto; }
+h1 { margin: 1rem 0 .5rem; text-align: center; }
+.notice { margin: .75rem 0 1rem; padding: 1rem; border: 1px solid #ff7b7b; border-radius: .5rem; background: #771f24; color: #fff4f4; }
+.back-button, #start, select { border: 1px solid #92e9de; border-radius: .4rem; font: inherit; font-weight: 700; }
+.back-button { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; color: #92e9de; text-decoration: none; }
+#start, select { background: #92e9de; color: #102022; }
+#start { padding: .65rem 1rem; min-height: 44px; cursor: pointer; }
+#start:hover { background: #bdfff6; }
+select { padding: .35rem; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.scoreboard, .scores { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
+.scoreboard { justify-content: space-between; margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+.field { position: relative; isolation: isolate; overflow: hidden; height: min(76svh, 120vw); min-height: 16rem; border-radius: .75rem; background: #62a9db; }
+.field[data-level="eggs"] { background: linear-gradient(#5fa3d4, #a8dfed 70%, #75984d 70%); }
+.field[data-level="earth"] { background: radial-gradient(ellipse at center, #25345e, #0c1228 75%); }
+.field[data-level="mall"] { background: #86bccd; }
+.targets, .enemies { position: absolute; inset: 0; pointer-events: none; }
+.target, .enemy { position: absolute; transform: translate(-50%, -50%); }
+.target { width: clamp(2rem, 6%, 6rem); }
+.dino { width: clamp(3rem, 8%, 8rem); }
+.earth { width: clamp(5rem, 18%, 12rem); }
+.mall { width: min(72%, 30rem); max-height: 65%; object-fit: contain; }
+.egg, .dino, .enemy img { image-rendering: pixelated; }
+.enemy { pointer-events: auto; display: grid; place-items: center; width: clamp(44px, 9%, 90px); aspect-ratio: 1; border: 0; border-radius: .5rem; background: transparent; padding: 0; cursor: crosshair; touch-action: manipulation; }
+.enemy img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.enemy:hover img { filter: brightness(1.2); }
+.overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1rem; text-align: center; text-shadow: 0 1px 4px #102022; background: #10202280; }
+.overlay[hidden] { display: none; }
+.overlay p { margin: 0; }
+#status { font-weight: 700; }

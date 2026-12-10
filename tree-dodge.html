@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Dodge | Tejas Shah</title>
+  <link rel="icon" type="image/png" href="assets/tree-dodge/palm.png">
+  <link rel="stylesheet" href="assets/css/browser-game.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #102022; color: #e8fffb; font: 1rem system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 100rem); margin: 1rem auto; }
+    .back-button { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid #92e9de; border-radius: .4rem; color: #92e9de; font-weight: 700; text-decoration: none; }
+    .tree-dodge { --game-over-color: #075d02; }
+    .tree-dodge .game-over { background: #ddf4c9ef; color: #102022; text-shadow: none; }
+    .tree-dodge .game-over #status { text-shadow: 2px 2px #8fde28; }
+    .tree-dodge .game-over p { margin: 0; }
+    h1 { margin: 1rem 0 .5rem; text-align: center; }
+    .scoreboard, .controls { display: flex; gap: .75rem; justify-content: space-between; align-items: center; }
+    .scoreboard { justify-content: flex-end; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+    .field { position: relative; }
+    canvas { display: block; width: 100%; height: min(76svh, 105vw); background: #a1b3c9; border-radius: .75rem; }
+    .overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; text-shadow: 0 1px 4px #102022; background: #10202242; border-radius: .75rem; }
+    .overlay[hidden] { display: none; }
+    .controls { margin-top: .75rem; }
+    button { background: #92e9de; color: #102022; border: 0; border-radius: .4rem; padding: .65rem 1rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .controls button { flex: 1; }
+    .controls button:is(:active, .is-pressed) { background: #218074; color: #fff; box-shadow: inset 0 2px 4px #10202266; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    p { margin: .75rem 0; }
+    .notice { margin: .75rem 0 1rem; padding: 1rem; border: 1px solid #ff7b7b; border-radius: .5rem; background: #771f24; color: #fff4f4; }
+  </style>
+  <script src="assets/tree-dodge/scene.js" defer></script>
+  <script src="assets/tree-dodge/tree-meshes.js" defer></script>
+  <script src="assets/tree-dodge/renderer.js" defer></script>
+  <script src="assets/js/tree-dodge.js" defer></script>
+</head>
+<body class="tree-dodge">
+  <div class="background-sprites" aria-hidden="true">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 6.60%; --wide-x: calc(var(--side-space) * 0.20); --duration: 41s; --delay: -4.42s; --drift: 0px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 19.29%; --wide-x: 19.29%; --duration: 44s; --delay: -3.68s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 29.12%; --wide-x: 29.12%; --duration: 44s; --delay: -4.36s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 44.54%; --wide-x: 44.54%; --duration: 46s; --delay: -4.40s; --drift: 1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 57.71%; --wide-x: 57.71%; --duration: 35s; --delay: -4.05s; --drift: 0px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 69.21%; --wide-x: 69.21%; --duration: 35s; --delay: -3.18s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 79.80%; --wide-x: 79.80%; --duration: 41s; --delay: -3.20s; --drift: 2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 89.48%; --wide-x: calc(100% - var(--side-space) * 0.69); --duration: 34s; --delay: -3.91s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 11.56%; --wide-x: calc(var(--side-space) * 0.82); --duration: 40s; --delay: -9.20s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 17.46%; --wide-x: 17.46%; --duration: 36s; --delay: -9.61s; --drift: 2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 32.84%; --wide-x: 32.84%; --duration: 42s; --delay: -9.89s; --drift: -1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 44.53%; --wide-x: 44.53%; --duration: 44s; --delay: -11.71s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 57.89%; --wide-x: 57.89%; --duration: 47s; --delay: -11.99s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 67.51%; --wide-x: 67.51%; --duration: 48s; --delay: -13.05s; --drift: 1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 78.89%; --wide-x: 78.89%; --duration: 44s; --delay: -11.39s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 92.60%; --wide-x: calc(100% - var(--side-space) * 0.30); --duration: 47s; --delay: -12.58s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 8.68%; --wide-x: calc(var(--side-space) * 0.46); --duration: 45s; --delay: -17.54s; --drift: -2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 19.61%; --wide-x: 19.61%; --duration: 41s; --delay: -16.43s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 31.50%; --wide-x: 31.50%; --duration: 40s; --delay: -15.19s; --drift: 4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 46.07%; --wide-x: 46.07%; --duration: 48s; --delay: -18.94s; --drift: 1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 58.39%; --wide-x: 58.39%; --duration: 38s; --delay: -14.45s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 68.16%; --wide-x: 68.16%; --duration: 40s; --delay: -16.15s; --drift: 1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 81.49%; --wide-x: 81.49%; --duration: 45s; --delay: -17.17s; --drift: 2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 88.20%; --wide-x: calc(100% - var(--side-space) * 0.85); --duration: 35s; --delay: -14.34s; --drift: -5px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 10.36%; --wide-x: calc(var(--side-space) * 0.67); --duration: 36s; --delay: -20.49s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 19.47%; --wide-x: 19.47%; --duration: 48s; --delay: -26.67s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 33.48%; --wide-x: 33.48%; --duration: 36s; --delay: -19.27s; --drift: 4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 42.95%; --wide-x: 42.95%; --duration: 47s; --delay: -26.44s; --drift: -1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 55.77%; --wide-x: 55.77%; --duration: 40s; --delay: -22.84s; --drift: 2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 70.79%; --wide-x: 70.79%; --duration: 39s; --delay: -21.57s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 80.67%; --wide-x: 80.67%; --duration: 39s; --delay: -21.10s; --drift: 0px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 91.72%; --wide-x: calc(100% - var(--side-space) * 0.41); --duration: 35s; --delay: -19.07s; --drift: 5px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 7.32%; --wide-x: calc(var(--side-space) * 0.29); --duration: 48s; --delay: -34.39s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 19.51%; --wide-x: 19.51%; --duration: 46s; --delay: -33.37s; --drift: 2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 31.77%; --wide-x: 31.77%; --duration: 37s; --delay: -25.22s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 45.47%; --wide-x: 45.47%; --duration: 37s; --delay: -26.63s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 56.49%; --wide-x: 56.49%; --duration: 35s; --delay: -23.83s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 69.97%; --wide-x: 69.97%; --duration: 37s; --delay: -25.27s; --drift: -5px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 80.64%; --wide-x: 80.64%; --duration: 45s; --delay: -32.79s; --drift: -1px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 89.16%; --wide-x: calc(100% - var(--side-space) * 0.73); --duration: 38s; --delay: -27.53s; --drift: 4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 12.04%; --wide-x: calc(var(--side-space) * 0.88); --duration: 44s; --delay: -37.19s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 17.12%; --wide-x: 17.12%; --duration: 42s; --delay: -35.57s; --drift: -2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 30.24%; --wide-x: 30.24%; --duration: 40s; --delay: -35.10s; --drift: 4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 44.92%; --wide-x: 44.92%; --duration: 45s; --delay: -37.46s; --drift: -3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 58.72%; --wide-x: 58.72%; --duration: 36s; --delay: -31.17s; --drift: 3px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 66.54%; --wide-x: 66.54%; --duration: 34s; --delay: -29.79s; --drift: -2px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 81.03%; --wide-x: 81.03%; --duration: 40s; --delay: -33.89s; --drift: -4px">
+    <img src="assets/tree-dodge/palm.png" alt="" style="--x: 93.48%; --wide-x: calc(100% - var(--side-space) * 0.19); --duration: 40s; --delay: -34.60s; --drift: 4px">
+  </div>
+  <main>
+    <a class="back-button" href="index.html#tree-dodge">Back to projects</a>
+    <h1 class="game-title">Tree Dodge</h1>
+    <p class="notice"><strong>NOTICE:</strong> This game was originally made for Andriod and since it was made on a school chromebook, the game files have been lost and all I have is the apk. This is a decompilation of that apk and recreated using AI.</p>
+    <div class="scoreboard">
+      <span class="score-pill">Score <output id="score">0</output></span>
+      <span class="score-pill">Best <output id="best">0</output></span>
+      <span id="lives" class="life-hearts" role="img" aria-label="3 lives remaining" data-lives="3">
+        <span class="pixel-heart"></span>
+        <span class="pixel-heart"></span>
+        <span class="pixel-heart"></span>
+      </span>
+    </div>
+    <div class="field">
+      <canvas width="600" height="450" aria-label="Tree Dodge playfield">Tree Dodge requires a browser with Canvas support.</canvas>
+      <div class="overlay" id="overlay">
+        <p id="status" role="status">Steer the tank around the trees.</p>
+        <p id="final-score" hidden></p>
+        <p id="instructions">Use the arrow keys, A and D, or the on-screen buttons.</p>
+        <button id="start" type="button">Play</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="left" type="button">Left</button>
+      <button id="right" type="button">Right</button>
+    </div>
+  </main>
+</body>
+</html>

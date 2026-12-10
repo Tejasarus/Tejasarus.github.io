@@ -1,0 +1,96 @@
+.background-sprites { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+main { position: relative; }
+.background-sprites img {
+  position: absolute;
+  top: -3rem;
+  left: clamp(5px, calc(var(--x) - var(--sprite-size) / 2), calc(100% - var(--sprite-size) - 5px));
+  --sprite-size: clamp(1.5rem, 3vw, 2.75rem);
+  width: var(--sprite-size);
+  opacity: .28;
+  image-rendering: pixelated;
+  animation: sprite-fall var(--duration) var(--delay) linear infinite;
+}
+@keyframes sprite-fall {
+  to { transform: translate(var(--drift), calc(100vh + 5rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-sprites { display: none; }
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .75rem;
+  border: 1px solid #92e9de66;
+  border-radius: 999px;
+  background: #1a3638;
+}
+.score-pill output { color: #92e9de; font-weight: 700; }
+.life-hearts { display: inline-flex; align-items: center; gap: .25rem; }
+.pixel-heart {
+  display: block;
+  position: relative;
+  width: 26px;
+  height: 22px;
+  background: #ff2929;
+  clip-path: polygon(7.7% 0, 38.5% 0, 38.5% 9.1%, 46.2% 9.1%, 46.2% 18.2%, 53.8% 18.2%, 53.8% 9.1%, 61.5% 9.1%, 61.5% 0, 92.3% 0, 92.3% 9.1%, 100% 9.1%, 100% 45.5%, 92.3% 45.5%, 92.3% 54.5%, 84.6% 54.5%, 84.6% 63.6%, 76.9% 63.6%, 76.9% 72.7%, 69.2% 72.7%, 69.2% 81.8%, 61.5% 81.8%, 61.5% 90.9%, 53.8% 90.9%, 53.8% 100%, 46.2% 100%, 46.2% 90.9%, 38.5% 90.9%, 38.5% 81.8%, 30.8% 81.8%, 30.8% 72.7%, 23.1% 72.7%, 23.1% 63.6%, 15.4% 63.6%, 15.4% 54.5%, 7.7% 54.5%, 7.7% 45.5%, 0 45.5%, 0 9.1%, 7.7% 9.1%);
+}
+.pixel-heart::after { content: ''; position: absolute; top: 4px; left: 4px; width: 4px; height: 2px; background: #fff; box-shadow: -2px 2px #fff, -2px 4px #fff; }
+.life-hearts[data-lives="2"] .pixel-heart:nth-child(3),
+.life-hearts[data-lives="1"] .pixel-heart:nth-child(n+2),
+.life-hearts[data-lives="0"] .pixel-heart { filter: grayscale(1); opacity: .55; }
+
+@media (min-width: 108rem) {
+  .background-sprites { --side-space: calc((100% - 100rem) / 2); }
+  .background-sprites img {
+    left: clamp(5px, calc(var(--wide-x) - var(--sprite-size) / 2), calc(100% - var(--sprite-size) - 5px));
+  }
+}
+
+@font-face {
+  font-family: Rockbitz;
+  src: url('../shoo/rockbitz.otf') format('opentype');
+  font-display: swap;
+}
+.overlay.game-over { background: #102022d9; gap: .9rem; }
+.game-over #status {
+  color: var(--game-over-color, #27c2ff);
+  font: 400 clamp(2rem, 7vw, 5rem)/1.15 Rockbitz, monospace;
+  text-shadow: 2px 2px var(--game-over-shadow, #086b9e), 4px 4px #001219;
+}
+#final-score { font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 700; }
+
+.back-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 160ms ease 80ms;
+}
+.back-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 -1.25rem;
+  background: #92e9de;
+  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(.22, .7, .25, 1);
+}
+.back-button:is(:hover, :focus-visible) { color: #102022; }
+.back-button:is(:hover, :focus-visible)::before { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .back-button, .back-button::before { transition: none; }
+}
+
+.game-title {
+  margin: -1rem 0 .5rem;
+  font: 400 clamp(2.75rem, 7vw, 5.5rem)/1.15 Rockbitz, monospace;
+  color: var(--game-over-color, #27c2ff);
+  text-shadow: 2px 2px var(--game-over-shadow, #086b9e), 4px 4px #001219;
+}
+.tree-dodge .game-title { color: #8fde28; text-shadow: 2px 2px #075d02; }
+
+@media (max-width: 36rem) {
+  .game-title { margin-top: 0; }
+}

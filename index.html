@@ -4,25 +4,50 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Tejas Shah | Portfolio</title>
+		<link rel="icon" type="image/png" href="images/terminal-icon.png" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/landing.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<script src="assets/js/landing-theme.js"></script>
 		
 	</head>
-	<body class="is-preload">
+	<body>
 
 		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+			<div id="wrapper" class="board-scene">
+
+				<div class="landing-pointer-grid" aria-hidden="true"></div>
+				<svg class="side-traces" aria-hidden="true">
+					<g class="side-trace-routes"></g>
+					<g class="side-trace-pulses"></g>
+					<g class="side-trace-components"></g>
+				</svg>
+				<svg class="project-icon-defs" width="0" height="0" aria-hidden="true">
+					<defs>
+						<symbol id="project-icon-devpost" viewBox="0 0 24 24">
+							<path fill-rule="evenodd" d="M6 2h12l6 10-6 10H6L0 12Zm2.5 4v12h3.8c3.9 0 6.2-2.2 6.2-6s-2.3-6-6.2-6Zm2.7 2.6h1c2.3 0 3.5 1.2 3.5 3.4s-1.2 3.4-3.5 3.4h-1Z" />
+						</symbol>
+						<symbol id="project-icon-itch" viewBox="0 0 24 24">
+							<path d="M4.5 3h15L23 7v2.2a2.8 2.8 0 0 1-5.5.6 2.8 2.8 0 0 1-5.5 0 2.8 2.8 0 0 1-5.5 0 2.8 2.8 0 0 1-5.5-.6V7Z" />
+							<path fill-rule="evenodd" d="M3 13a4.4 4.4 0 0 0 3.5-1.3 4 4 0 0 0 5.5 0 4 4 0 0 0 5.5 0A4.4 4.4 0 0 0 21 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm4 4.1-.5 1.8c-.2.8.8 1.2 1.3.6L9.4 18h5.2l1.6 1.5c.5.6 1.5.2 1.3-.6l-.5-1.8c-.4-1.4-1.1-2.1-2.4-2.1H9.4c-1.3 0-2 .7-2.4 2.1Z" />
+						</symbol>
+					</defs>
+				</svg>
 
 				<header class="landing" id="home">
-					<img class="landing-board" src="images/landing-board.svg?v=3" alt="" />
-					<div class="landing-pointer-grid" aria-hidden="true"></div>
+					<button class="landing-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden>
+						<span class="icon solid fa-sun" aria-hidden="true"></span>
+						<span class="icon solid fa-moon" aria-hidden="true"></span>
+					</button>
+					<img class="landing-board landing-board-lower circuit-left" src="images/landing-board.svg?v=10" alt="" />
+					<img class="landing-board landing-board-lower circuit-right" src="images/landing-board.svg?v=10" alt="" />
+					<img class="landing-board landing-board-upper circuit-left" src="images/landing-board.svg?v=10" alt="" />
+					<img class="landing-board landing-board-upper circuit-right" src="images/landing-board.svg?v=10" alt="" />
 
 					<nav class="landing-nav" aria-label="Portfolio">
 						<span class="landing-prompt" aria-hidden="true">$</span>
 						<ul>
 							<li><a href="#home" aria-current="page">/home</a></li>
-							<li><a href="#main">projects</a></li>
+							<li><a href="#projects">projects</a></li>
 							<li><span aria-disabled="true">photos</span></li>
 							<li><span aria-disabled="true">Keyboards</span></li>
 							<li><span aria-disabled="true">experience</span></li>
@@ -47,393 +72,380 @@
 						</ul>
 					</div>
 
-					<a class="landing-scroll" href="#main" aria-label="Scroll to projects">
+					<a class="landing-scroll" href="#projects" aria-label="Scroll to projects">
 						<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="m3 8 9 9 9-9" />
 						</svg>
 					</a>
 				</header>
 
-				<!-- Main -->
-					<div id="main">
-						<!-- Posts -->
-						<section class = "about me">
-						</section>
-							<section class="posts">
-								
+				<div class="projects-board">
+					<img class="footer-circuits circuit-left" src="images/landing-board.svg?v=10#footer-art" alt="" />
+					<img class="footer-circuits circuit-right" src="images/landing-board.svg?v=10#footer-art" alt="" />
+					<header class="projects-heading" id="projects">
+						<span class="projects-heading-line" aria-hidden="true"></span>
+						<h2>/projects</h2>
+						<span class="projects-heading-line" aria-hidden="true"></span>
+					</header>
+					<div id="main" class="project-grid">
+						<article class="project-card">
+							<img class="project-image" src="images/r2.jpg" alt="" decoding="async" />
+							<header>
+								<h3>R2-D2</h3>
+								<p class="project-date">November 2025</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>C</li>
+								<li>I&#178;C</li>
+								<li>UART</li>
+								<li>PWM</li>
+								<li>Bluetooth</li>
+								<li>Circuit Design</li>
+								<li>RP2040</li>
+								<li>Arduino Nano</li>
+							</ul>
+							<p class="project-description">An entirely 3D-printed, functional 40%-scale R2-D2. Hand-painted and controlled via an Xbox controller over bluetooth, this droid features sound effects, full 360° motion in both its legs and dome, actuating front arms and periscopes, and dynamic LED lighting. Its powered by a Raspberry Pi Pico W (handling Bluetooth and audio) and an Arduino Nano (managing motor drivers, servos, and LEDs), which communicate over I²C using custom C firmware.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=uLwdA7H35LA"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/R2D2"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >r2d2<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/r2.jpg" style="width: 450px; height: auto; display: block; margin: 0 auto;"></a>
-									<h4><a >November 2025<br /></a></h4>
-									<p>
-										A fully 3D-printed, functional 40%-scale R2-D2 replica. Controlled via an Xbox controller, this hand-painted droid features sound effects, 
-										full 360° motion in both its legs and dome, actuating front arms and periscopes, and dynamic LED lighting. Powered by a Raspberry Pi Pico W 
-										and an Arduino Nano communicating over I²C, with all firmware written entirely in C.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=uLwdA7H35LA" class="button">Video</a></li>
-										<li><a href= "https://github.com/Tejasarus/R2D2" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/switchkvm.jpg" alt="" decoding="async" />
+							<header>
+								<h3>Mouse &amp; Keyboard Adapter for Nintendo Switch</h3>
+								<p class="project-date">July 2025</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>C</li>
+								<li>Bluetooth</li>
+								<li>RP2040</li>
+								<li>USB HID</li>
+							</ul>
+							<p class="project-description">A custom hardware adapter powered by a Raspberry Pi Pico W that brings Bluetooth keyboard and mouse support to the Nintendo Switch and Switch 2. The embedded firmware was developed entirely in C.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=kLLIgxpmcA8"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/SwitchKMAdapter"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Mouse & Keyboard Adapter for Nintendo Switch<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/switchkvm.jpg" style="width: 450px; height: auto; display: block; margin: 0 auto;"></a>
-									<h4><a >July 2025<br /></a></h4>
-									<p>
-										A custom hardware adapter using a Raspberry Pi Pico W to enable bluetooth keyboard and mouse input on the Nintendo Switch and Switch 2.
-										Written using C.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=kLLIgxpmcA8" class="button">Video</a></li>
-										<li><a href= "https://github.com/Tejasarus/SwitchKMAdapter" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/macropad.jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Macropad</h3>
+								<p class="project-date">September 2024</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Custom PCB</li>
+								<li>USB HID</li>
+								<li>RP2040</li>
+								<li>CAD</li>
+							</ul>
+							<p class="project-description">A functional four-key macropad and tactile rotary encoder built using the Raspberry Pi Pico. Features a custom-designed PCB and 3D-printed enclosure, with the USB input handling programmed entirely in Python with the Adafruit HID library.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=Zqb9X6w2as0"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/MacroPad-V1/"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Macropad<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/macropad.jpg" style="width: 450px; height: auto; display: block; margin: 0 auto;"></a>
-									<h4><a >September 2024<br /></a></h4>
-									<p>
-										A custom four key macropad with a tactile rotary encoder. Made with a custom PCB, Raspberry Pi Pico, and 
-										a 3D printed enclosure. Program is written using Circuit Python with the Adafruit HID library.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=Zqb9X6w2as0" class="button">Video</a></li>
-										<li><a href= "https://github.com/Tejasarus/MacroPad-V1/" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/drones.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Fight Flight</h3>
+								<p class="project-date">March 2024</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>C++</li>
+								<li>Computer Vision</li>
+								<li>Circuit Design</li>
+								<li>TCP/IP</li>
+								<li>UART</li>
+								<li>Arduino</li>
+								<li>VR</li>
+							</ul>
+							<p class="project-description">Drones playing laser tag. The system integrates custom FPV drones, computer vision, and local networking. Live video is routed via USB receivers to two client laptops and streamed to VR headsets (Meta Quest 3 and Apple Vision Pro) acting as FPV goggles. Developed the game engine in Python, utilizing Pygame for a shooter-style HUD and OpenCV with custom masking for virtual hit registration. Player inputs are handled via custom Arduino controllers, and the client laptops communicate over Ethernet to synchronize health bars and game states in real time. Also my senior design project for my undergraduate degree.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=ew4bn0MpUDc&amp;t=1s"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/Drone-Lazer-Tag"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Drones Playing Laser Tag<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/drones.png"></a>
-									<h4><a >March 2024<br /></a></h4>
-									<p>
-										A game where two drones play laser tag with each other, where to first person to deplete their opponents health wins.
-										Drone detection (virtual lasers since real laser diodes could get me in trouble) is done through computer vision with OpenCV.
-										Interface is done with Pygame. This is also my senior design project for my undergraduate degree.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=ew4bn0MpUDc&t=1s" class="button">Video</a></li>
-										<li><a href= "https://github.com/Tejasarus/Drone-Lazer-Tag" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
-								
-								<article>
-									<header>
-										
-										<h2><a >R'Home<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/RHome.png" style="width: 450px; height: auto; display: block; margin: 0 auto;"></a>
-									<h4><a >November 2023<br /></a></h4>
-									<p>
-										Winner of "Best Hardware Hack" in the 2023 Cutie Hack Hackathon. R'Home allows you to control various aspects of your home. This inculdes unlocking/locking your front door, control the lights, and regulate the thermostat. There are also security features such as package detection and security cameras with facial recgonition.
-										These features can be controlled with a website and voice commands with the Google Cloud API to add Google Assistant.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=B40CmGh8M6U" class="button">Video</a></li>
-										<li><a href= "https://devpost.com/software/r-home" class="button">Devpost</a></li>
-										<li><a href= "https://github.com/ethanr33/r-home" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/RHome.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>R'Home</h3>
+								<p class="project-date">November 2023</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Google Cloud</li>
+								<li>C++</li>
+								<li>Python</li>
+								<li>Web Development</li>
+								<li>Computer Vision</li>
+								<li>PWM Servo Control</li>
+							</ul>
+							<p class="project-description">Winner of 'Best Hardware Hack' at the 2023 Cutie Hack Hackathon. A custom IoT smart home and security hub powered by a Raspberry Pi and Arduino. The system actuates custom door locks, lighting, and thermostats, while processing live camera feeds via OpenCV for facial recognition and utilizing pressure sensors for package detection. User control is handled via a custom web dashboard, IR remotes, and Google Assistant voice commands integrated through the Google Cloud API.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=B40CmGh8M6U"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://devpost.com/software/r-home"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
+								<li><a href="https://github.com/ethanr33/r-home"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Automatic Yugioh Card Stats Bot<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/yugioh.png"></a>
-									<h4><a >August 2023<br /></a></h4>
-									<p>
-										A bot written in Python that automatically extracts card data name, card type, property, family, type, rarity, and price of the card and puts it all in a google spreadsheet
-										 when given the card ID.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										
-										<li><a href= "https://github.com/Tejasarus/YuGiOh-Card-Stats-Database" class="button">GitHub</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image project-image-contain" src="images/yugioh.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Automatic Yugioh Card Stats Bot</h3>
+								<p class="project-date">August 2023</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Computer Vision</li>
+								<li>Web Scraping</li>
+							</ul>
+							<p class="project-description">An automated Python script for trading card collection tracking and market analysis. The bot authenticates via OAuth2 to interface with the Google Sheets API, extracting user-provided card IDs. It then queries third-party REST APIs to retrieve real-time financial data, rarity, and game metadata, parsing the JSON responses to calculate total collection values and track duplicates. The enriched data is automatically formatted and written back into dynamically generated Google Sheets.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://github.com/Tejasarus/YuGiOh-Card-Stats-Database"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
+						<article class="project-card">
+							<img class="project-image project-image-contain" src="images/R'Trash.jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>R'Trash</h3>
+								<p class="project-date">March 2023</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>C++</li>
+								<li>Python</li>
+								<li>Computer Vision</li>
+								<li>Machine Learning</li>
+								<li>Google Cloud</li>
+								<li>HTTP/REST APIs</li>
+								<li>STMP/TLS</li>
+							</ul>
+							<p class="project-description">A solar-powered, auto-sorting smart trash can. The system integrates computer vision, distributed IoT hardware, and LLM-driven analytics. A local client uses OpenCV and Google Cloud to classify waste as either landfill waste or recyclable, actuating Arduino-controlled servos to physically sort the trash. Simultaneously, a networked Raspberry Pi monitors bin capacity via ultrasonic sensors and triggers automated email alerts when full. Real-time telemetry is synced to a custom web dashboard that utilizes the OpenAI API to generate personalized waste management insights. Awarded 1st Place overall and 'Best Use of Google Cloud' out of 700+ participants at Citrus Hack 2023.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=hfiSiSK9-W8"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/ethanr33/r-trash"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+								<li><a href="https://devpost.com/software/r-trash"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Smart Home<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/smarthome.png"></a>
-									<h4><a >May 2023<br /></a></h4>
-									<p>
-										A smart home simulation that can control lights, door locks, garage doors, and temperature through a web interface or voice commands. Voice commands are done via Google Voice API and run on a Raspberry Pi. The website is locally hosted and sends data to the Pi via POST requests. Both the website and Pi connect to an Arduino which controls all of the house components.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://youtu.be/TK3wgwfm_Rk" class="button">Video</a></li>
-										<li><a href= "smarthome.html" class="button">Website to control smart home</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/pong.webp" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Pong</h3>
+								<p class="project-date">March 2023</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>C++</li>
+								<li>Raspberry Pi</li>
+								<li>Arduino</li>
+								<li>Web Controls</li>
+							</ul>
+							<p class="project-description">Pong using a custom web-based controller. A Raspberry Pi utilizes the Python Flask API to receive HTTP POST requests from a local Apache-hosted web client. The Pi processes and relays these inputs via Serial communication to an Arduino Mega, which handles game logic, LED scoreboards, and TFT screen rendering via Adafruit GFX. The system features multi-device multiplayer support and a single-player bot that utilizes predictive trajectory calculations (y=mx+b) combined with seeded randomization for balanced gameplay.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://youtu.be/yoha_CzNoKA"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/pong"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+								<li><a href="pong.html"><span class="icon solid fa-globe" aria-hidden="true"></span><span>Website to control PONG</span></a></li>
+							</ul>
+						</article>
 
+						<article class="project-card">
+							<img class="project-image" src="images/SPAMS.jpeg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>S.P.A.M.S - Solar Power Alerting Messaging System</h3>
+								<p class="project-date">Nov 2022</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>C++</li>
+								<li>Arduino Uno</li>
+								<li>Sensors</li>
+							</ul>
+							<p class="project-description">A solar-powered, autonomous environmental monitoring and emergency alert system designed for deployment in remote areas. An Arduino Uno running custom C++ firmware continuously monitors flame, smoke, and carbon monoxide sensors, transmitting telemetry over a serial interface to a Raspberry Pi 3B+. The Pi processes incoming sensor events using Python, triggering an onboard alarm and dispatching automated email alerts via SMTP. The system is powered by a 10,000 mAh rechargeable battery connected to an array of four series-wired solar panels, enabling off-grid operation. Awarded 'Best Hardware Hack' out of 500+ participants at Cutie Hack 2022.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://github.com/Tejasarus/CutieHack2022"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+								<li><a href="https://www.youtube.com/watch?v=2k1eNO2G5NY"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://devpost.com/software/savedatrees"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
+							</ul>
+						</article>
 
+						<article class="project-card">
+							<img class="project-image project-image-contain" src="images/Botify.jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Botify</h3>
+								<p class="project-date">Sep 2021 - Dec 2023</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Beautiful Soup</li>
+								<li>FFMPEG</li>
+								<li>Discord API</li>
+								<li>Web Scraping</li>
+							</ul>
+							<p class="project-description">A self-hosted Discord music bot developed entirely in Python and deployed on a Raspberry Pi 3B+. Built using Discord.py and Asyncio, the bot accepts both text-based search queries and direct URLs, utilizing web scraping and regular expressions for song discovery, BeautifulSoup for metadata extraction, and yt-dlp with FFmpeg for audio streaming from YouTube and SoundCloud. Features include dynamic playback queue management, automated track progression, playback controls, and inactivity-based voice channel disconnection. The bot also integrates the OpenAI API (GPT-3.5 Turbo), enabling users to interact with an LLM directly through Discord commands. Accumulated over 5,000 hours of audio playback.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://github.com/Tejasarus/Botify-Discord-Music-Bot"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >R'Trash<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/R'Trash.jpg"></a>
-									<h4><a >March 2023<br /></a></h4>
-									<p>
-										A solar powered auto-sorting trash can using computer vision and google cloud for real-time recyclable
-										detection, integrated with a web server and Chat-GPT for waste management insights, and email notifications for
-										trash can fullness. Won “First Place” and “Best Use of Google Cloud” out of 700+ participants in the 2023 Citrus Hack Hackathon.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://www.youtube.com/watch?v=hfiSiSK9-W8" class="button">Video</a></li>
-										<li><a href= "https://github.com/ethanr33/r-trash" class="button">Github</a></li>
-										<li><a href= "https://devpost.com/software/r-trash" class="button">Devpost</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/Automatic Medicine Dispenser.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Automatic Medicine Dispenser</h3>
+								<p class="project-date">Nov 2021</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Raspberry Pi</li>
+								<li>Servos</li>
+							</ul>
+							<p class="project-description">Won "Best Hardware Hack" in the 2021 UCR Cutie Hack Hackathon out of 138 teams. Automatically dispenses correct medicine for the day of the week at a specific time. It uses sirvos with containers to dispense the required medicine down a chute. Built with a Raspberry Pi and written in Python.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=6B-FmjEEUOw"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/AMD-Automatic-Medicine-Dispenser-"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+								<li><a href="https://devpost.com/software/amd-automatic-medicine-dispenser"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Pong<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/pong.webp"></a>
-									<h4><a >March 2023<br /></a></h4>
-									<p>
-										It's PONG, but the controls are done through this website and is read through a Raspberry Pi and send the readings to an Arduino,
-										which has the display and other visuals for the players. Think of this as an arcade machine but the controls are done through this website.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href= "https://youtu.be/yoha_CzNoKA" class="button">Video</a></li>
-										<li><a href= "https://github.com/Tejasarus/pong" class="button">Github</a></li>
-										<li><a href= "pong.html" class="button">Website to control PONG</a></li>
-										
-									</ul>
-								</article>
-								
-								<article>
-									<header>
-										
-										<h2><a >S.P.A.M.S - Solar Power Alerting Messaging System<br /></a></h2>
-									</header>
-									<a class="image fit"></a><img src="images/SPAMS.jpeg"></a>
-									<h4><a >Nov 2022<br /></a></h4>
-									<p>A device that intended to be placed in remote areas and detects fire, carbon monoxide, and smoke and sends an alert to authorities if any
-										sensores are triggered. Powered with a battery that is charged with attatched solar panels. An Arduino Uno controls the sensors, and a Raspberry Pi sends
-										the messages to authorities. Written in Python (Raspberry Pi) and C++ (Arduino). Won "Best Hardware Hack" out of 500+ participants in the 2022 Cutie Hack Hackathon.
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href="https://github.com/Tejasarus/CutieHack2022" class="button">Github</a></li>
-										<li><a href="https://www.youtube.com/watch?v=2k1eNO2G5NY" class="button">Video</a></li>
-										<li><a href="https://devpost.com/software/savedatrees" class="button">Devpost</a></li>
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/box of help pic.jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Box of Help</h3>
+								<p class="project-date">Apr 2021</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Raspberry Pi</li>
+								<li>Voice Control</li>
+							</ul>
+							<p class="project-description">Solo winner of the “Best Hardware Hack” category in the 2021 CUNY Hackathon out of 600+ participants. Box of Help is a voice-activated device designed to contact the emergency contacts of people who are in a situation where they can’t call for help themselves. The project uses Google's Voice API for voice control and is powered using a Raspberry Pi and custom microphone and speaker modules. All code was written in Python.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=5SW8xD-G8Uk"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/Box_of_Help_CUNY_Hackathon_2021"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+								<li><a href="https://devpost.com/software/box-of-help"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Botify<br /></a></h2>
-									</header>
-									<img src="images/Botify.jpg"></a>
-									<h4><a >Sep 2021 - Dec 2023<br /></a></h4>
-									<p>A Discord music bot written in Python. Takes in a query (does not have to be a link) and uses a web scraper (BeautifulSoup) to pull audio files from Youtube and/or Soundcloud. Self-hosted on a Raspberry
-										Pi and has 5000+ hours of playback time. 
-									</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href="https://github.com/Tejasarus/Botify-Discord-Music-Bot" class="button">Github</a></li>
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/cardboard arm =).jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Robotic Arm</h3>
+								<p class="project-date">Nov 2020</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Arduino Uno</li>
+								<li>Python</li>
+								<li>Servos</li>
+							</ul>
+							<p class="project-description">A simple three-joint planar robot designed to pick up objects with a gripper arm. The arm itself is controlled using three sirvo motors. The user operates the arm with a joystick and a digital touch sensor, and is controlled by an Arduino Uno with a script written in Python. My first personal hardware project.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://github.com/Tejasarus/Three-Joint-Robotic-Arm"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Automatic Medicine<br />
-										Dispenser</a></h2>
-									</header>
-									<a class="image fit"><img src="images/Automatic Medicine Dispenser.png" /></a>
-									<h4><a>Nov 2021<br /></a></h4>
-									<p>Won "Best Hardware Hack" in the 2021 UCR Cutie Hack Hackathon out of 138 teams. Automatically dispenses correct medicine for the day of the week at a specific time. It uses sirvos with containers to dispense the required medicine
-										down a chute. Built with a Raspberry Pi and written in Python.  
-									</p>
-									<ul class="actions special"> 	
-										<!--<li><a href="Candy Dispenser.html" class="button">Read More</a></li> -->
-										<li><a href="https://www.youtube.com/watch?v=6B-FmjEEUOw" class="button">Video</a></li>
-										<li><a href="https://github.com/Tejasarus/AMD-Automatic-Medicine-Dispenser-" class="button">Github</a></li>
-										<li><a href="https://devpost.com/software/amd-automatic-medicine-dispenser" class="button">Devpost</a></li>
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image" src="images/remote candy dispenser pic.jpg" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Touchless Halloweeen Candy Dispenser</h3>
+								<p class="project-date">Oct 2020</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Python</li>
+								<li>Raspberry Pi</li>
+								<li>Motion Sensing</li>
+							</ul>
+							<p class="project-description">A contactless way of giving Halloweeen candy. There is a motion sensor to the left of the device which would activate a motor to dispense candy (like a gumball machine). Controlled using a Raspberry Pi with Python.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="https://www.youtube.com/watch?v=8i9FJZ3Tz2c&amp;t=1s"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
+								<li><a href="https://github.com/Tejasarus/Remote_Halloween_Candy_Dispenser"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Box of<br />
-										Help</a></h2>
-									</header>
-									<a class="image fit"><img src="images/box of help pic.jpg" alt="" /></a>
-									<h4><a >Apr 2021<br /></a></h4>
-									<p>Solo winner of the “Best Hardware Hack” category in the 2021 CUNY Hackathon out of 600+ participants. Box of Help is a voice-activated device designed to 
-										contact the emergency contacts of people who are in a situation where they can’t call for help themselves. 
-										The project uses Google's Voice API for voice control and is powered using a Raspberry Pi and custom microphone and speaker modules. All code was written in
-									Python.</p>
-									<ul class="actions special">
-										<!--<li><a href="BOH.html" class="button">Read More</a></li>-->
-										<li><a href="https://www.youtube.com/watch?v=5SW8xD-G8Uk" class="button">Video</a></li>
-										<li><a href="https://github.com/Tejasarus/Box_of_Help_CUNY_Hackathon_2021" class="button">Github</a></li>
-										<li><a href="https://devpost.com/software/box-of-help" class="button">Devpost</a></li>
-									</ul>
-								</article>
-								
-								<article>
-									<header>
-										
-										<h2><a >Robotic Arm<br />
-										</a></h2>
-									</header>
-									<a class="image fit"><img src="images/cardboard arm =).jpg" alt="" /></a>
-									<h4><a >Nov 2020<br /></a></h4>
-									<p>A simple three-joint planar robot designed to pick up objects with a gripper arm. 
-										The arm itself is controlled using three sirvo motors. The user operates the arm with a joystick and a digital touch sensor, 
-										and is controlled by an Arduino Uno with a script written in Python. My first personal hardware project.</p>
-									<ul class="actions special">
-										<li><a href="https://github.com/Tejasarus/Three-Joint-Robotic-Arm" class="button">Github</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card">
+							<img class="project-image project-image-contain" src="images/Maze Golf.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Maze Golf</h3>
+								<p class="project-date">Sep 2020</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Unity</li>
+								<li>C#</li>
+								<li>Android</li>
+							</ul>
+							<p class="project-description">A top-down golf Android game. Created using Unity Game Engine with C#.</p>
+						</article>
 
-								<article>
-									<header>
-										<h2><a >Touchless Halloweeen<br />Candy Dispenser</a></h2>
-									</header>
-									<a class="image fit"><img src="images/remote candy dispenser pic.jpg" alt="" /></a>
-									<h4><a >Oct 2020<br /></a></h4>
-									<p>A contactless way of giving Halloweeen candy. There is a motion sensor to the left of the device which would activate a motor to dispense candy (like a gumball machine). Controlled using a Raspberry Pi with Python.</p>
-									<ul class="actions special"> 	
-										<!--<li><a href="Candy Dispenser.html" class="button">Read More</a></li> -->
-										<li><a href="https://www.youtube.com/watch?v=8i9FJZ3Tz2c&t=1s" class="button">Video</a></li>
-										<li><a href="https://github.com/Tejasarus/Remote_Halloween_Candy_Dispenser" class="button">GitHub</a></li>
-									</ul>
-								</article>
-								
-								<article>
-									<header>
-										
-										<h2><a >Maze Golf<br />
-										</a></h2>
-									</header>
-									<a class=""><img src="images/Maze Golf.png" alt="" /></a>
-									<h4><a >Sep 2020<br /></a></h4>
-									<p>A top-down golf Android game. Created using Unity Game Engine with C#.
-									</p>
-									<ul class="actions special">
-										<li><a href="https://play.google.com/store/apps/details?id=com.DefaultCompany.MazeGolf" class="button">Google Play Store</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card" id="shoo">
+							<img class="project-image project-image-contain" src="images/shoo.webp" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Shoo!</h3>
+								<p class="project-date">May 2020</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Unity</li>
+								<li>C#</li>
+								<li>Android</li>
+							</ul>
+							<p class="project-description">Shoo is a 2D game where the player has to defend various objects from getting hit by the enemeis. Created using Unity Game Engine with C#.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="shoo.html"><span class="icon solid fa-play" aria-hidden="true"></span><span>Play in browser</span></a></li>
+								<li><a href="https://github.com/Tejasarus/Unity-Games"><span class="icon brands fa-github" aria-hidden="true"></span><span>APK on github</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Shoo!<br />
-										</a></h2>
-									</header>
-									<a class=""><img src="images/shoo.webp" alt="" /></a>
-									<h4><a >May 2020<br /></a></h4>
-									<p>Shoo is a 2D game where the player has to defend various objects from getting hit by the enemeis. Created using Unity Game Engine with C#.
-									</p>
-									<ul class="actions special">
-										<li><a href="https://play.google.com/store/apps/details?id=com.Tejasio.Shoo" class="button">Google Play Store</a></li>
-										
-									</ul>
-								</article>
+						<article class="project-card" id="maze-run">
+							<img class="project-image project-image-contain" src="images/Maze Run.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Maze Run</h3>
+								<p class="project-date">Nov 2019</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Unity</li>
+								<li>C#</li>
+								<li>Blender</li>
+								<li>NavMesh</li>
+								<li>Android</li>
+							</ul>
+							<p class="project-description">An Android and PC game where the player navigates through various mazes while avoiding the enemies chasing them down. Dozens of downloads from around the world. Features: Enemies are AI agents paired with NavMesh, allowing them to find the shortest path to the player. Custom music made by me. Custom assets made using Blender. Created using the Unity 3D Engine with C#.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="maze-run.html"><span class="icon solid fa-play" aria-hidden="true"></span><span>Play in browser</span></a></li>
+								<li><a href="https://tejasio.itch.io/mazerun"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-itch" /></svg><span>itch.io</span></a></li>
+							</ul>
+						</article>
 
-								<article>
-									<header>
-										
-										<h2><a >Maze Run<br />
-										</a></h2>
-									</header>
-									<a class=""><img src="images/Maze Run.png" alt="" /></a>
-									<h4><a >Nov 2019<br /></a></h4>
-									<p>An Android and PC game where the player navigates through various mazes while avoiding the 
-										enemies chasing them down. Dozens of downloads from around the world. Features: Enemies are AI agents paired with NavMesh, allowing them to find the shortest
-										path to the player. Custom music made by me. Custom assets made using Blender. Created using the Unity 3D Engine with C#.
-									</p>
-									<ul class="actions special">
-										<li><a href="https://play.google.com/store/apps/details?id=com.Tejasio.ProductName" class="button">Google Play Store</a></li>
-										<li><a href="https://tejasio.itch.io/mazerun" class="button">Itch.io</a></li>
-										
-									</ul>
-								</article>
-
-								<article>
-									<header>
-										
-										<h2><a >Tree Dodge<br />
-										</a></h2>
-									</header>
-									<a class="image fit"><img src="images/tree_dodge.png" alt="" /></a>
-									<h4><a >March 2019<br /></a></h4>
-									<p>An endless runner where a tank has to dodge trees. Used custom assets, ability to save highest score, and change characters.
-										Created using Unity Game Engine and C#. My very first CS project.
-									</p>
-									<ul class="actions special">
-										<li><a href="https://play.google.com/store/apps/details?id=com.Tejasio.TreeDodge" class="button">Google Play Store</a></li>
-										
-										
-									</ul>
-								</article>
-
-
-							</section>
-
+						<article class="project-card" id="tree-dodge">
+							<img class="project-image" src="images/tree_dodge.png" alt="" loading="lazy" decoding="async" />
+							<header>
+								<h3>Tree Dodge</h3>
+								<p class="project-date">March 2019</p>
+							</header>
+							<ul class="project-tech" aria-label="Technologies">
+								<li>Unity</li>
+								<li>C#</li>
+								<li>Android</li>
+							</ul>
+							<p class="project-description">An endless runner where a tank has to dodge trees. Used custom assets, ability to save highest score, and change characters. Created using Unity Game Engine and C#. My very first CS project.</p>
+							<ul class="project-links" aria-label="Project links">
+								<li><a href="tree-dodge.html"><span class="icon solid fa-play" aria-hidden="true"></span><span>Play in browser</span></a></li>
+								<li><a href="https://github.com/Tejasarus/Unity-Games"><span class="icon brands fa-github" aria-hidden="true"></span><span>APK on github</span></a></li>
+							</ul>
+						</article>
 					</div>
 				<!-- Copyright -->
 					<div id="copyright">
-						<ul><li>&copy; Tejas Shah</li><li>
+						<ul><li>&copy; Tejas Shah · MIT Licensed </li></ul>
 					</div>
+				</div>
 
 			</div>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
 			<script src="assets/js/landing.js"></script>
 
 	</body>
