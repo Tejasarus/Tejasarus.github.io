@@ -115,14 +115,14 @@ reducedMotion.addEventListener('change', clearPointer);
 window.addEventListener('scroll', () => moveTrail(false), { passive: true });
 
 const projects = board.querySelector('.projects-board');
-const projectList = projects.querySelector('#main');
-const heading = projects.querySelector('.projects-heading');
+const projectList = projects?.querySelector('#main');
+const heading = projects?.querySelector('.projects-heading');
 const lowerArtwork = landing.querySelectorAll('.landing-board-lower');
-const footerArtwork = projects.querySelectorAll('.footer-circuits');
+const footerArtwork = projects?.querySelectorAll('.footer-circuits');
 const sideTraces = board.querySelector('.side-traces');
-const sideRoutes = sideTraces.querySelector('.side-trace-routes');
-const sidePulses = sideTraces.querySelector('.side-trace-pulses');
-const sideComponents = sideTraces.querySelector('.side-trace-components');
+const sideRoutes = sideTraces?.querySelector('.side-trace-routes');
+const sidePulses = sideTraces?.querySelector('.side-trace-pulses');
+const sideComponents = sideTraces?.querySelector('.side-trace-components');
 
 // Starts use the lower landing circuit's local coordinates. The footer contacts
 // use coordinates in the rotated artwork, measured in from each page edge.
@@ -240,8 +240,10 @@ function drawSideTraces() {
 	}
 }
 
-const circuitLayout = new ResizeObserver(drawSideTraces);
-circuitLayout.observe(landing);
-circuitLayout.observe(projects);
-circuitLayout.observe(heading);
-circuitLayout.observe(projectList);
+if (projects) {
+	const circuitLayout = new ResizeObserver(drawSideTraces);
+	circuitLayout.observe(landing);
+	circuitLayout.observe(projects);
+	circuitLayout.observe(heading);
+	circuitLayout.observe(projectList);
+}

@@ -19,7 +19,6 @@
     }
 
     updateLabel();
-    button.hidden = false;
     function toggleTheme() {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       updateLabel();
@@ -38,4 +37,5 @@
       }
     });
   });
+  root.dataset.themeToggleReady = '';
 })();

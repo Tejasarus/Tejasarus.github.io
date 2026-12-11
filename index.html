@@ -34,7 +34,7 @@
 				</svg>
 
 				<header class="landing" id="home">
-					<button class="landing-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden>
+					<button class="landing-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
 						<span class="icon solid fa-sun" aria-hidden="true"></span>
 						<span class="icon solid fa-moon" aria-hidden="true"></span>
 					</button>
@@ -48,9 +48,9 @@
 						<ul>
 							<li><a href="#home" aria-current="page">/home</a></li>
 							<li><a href="#projects">projects</a></li>
+							<li><a href="experience.html">experience</a></li>
 							<li><span aria-disabled="true">photos</span></li>
-							<li><span aria-disabled="true">Keyboards</span></li>
-							<li><span aria-disabled="true">experience</span></li>
+							<li><span aria-disabled="true">keyboards</span></li>
 						</ul>
 					</nav>
 
@@ -98,13 +98,13 @@
 								<li>C</li>
 								<li>I&#178;C</li>
 								<li>UART</li>
-								<li>PWM</li>
+								<li>Motor &amp; Servo Control</li>
 								<li>Bluetooth</li>
 								<li>Circuit Design</li>
 								<li>RP2040</li>
 								<li>Arduino Nano</li>
 							</ul>
-							<p class="project-description">An entirely 3D-printed, functional 40%-scale R2-D2. Hand-painted and controlled via an Xbox controller over bluetooth, this droid features sound effects, full 360° motion in both its legs and dome, actuating front arms and periscopes, and dynamic LED lighting. Its powered by a Raspberry Pi Pico W (handling Bluetooth and audio) and an Arduino Nano (managing motor drivers, servos, and LEDs), which communicate over I²C using custom C firmware.</p>
+							<p class="project-description">A fully 3D-printed, 40%-scale R2-D2 replica featuring 360 degrees of motion, actuating arms and periscope, dynamic LEDs, and sound effects, all controlled via an Xbox controller over Bluetooth. It is powered by a Raspberry Pi Pico W and Arduino Nano communicating over I²C with custom C firmware.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=uLwdA7H35LA"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/Tejasarus/R2D2"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -166,7 +166,7 @@
 								<li>Arduino</li>
 								<li>VR</li>
 							</ul>
-							<p class="project-description">Drones playing laser tag. The system integrates custom FPV drones, computer vision, and local networking. Live video is routed via USB receivers to two client laptops and streamed to VR headsets (Meta Quest 3 and Apple Vision Pro) acting as FPV goggles. Developed the game engine in Python, utilizing Pygame for a shooter-style HUD and OpenCV with custom masking for virtual hit registration. Player inputs are handled via custom Arduino controllers, and the client laptops communicate over Ethernet to synchronize health bars and game states in real time. Also my senior design project for my undergraduate degree.</p>
+							<p class="project-description">A custom FPV drone laser tag game where live video is streamed to VR headsets (Meta Quest 3/Apple Vision Pro) acting as FPV goggles with a Pygame-based HUD overlay. The Python-based system utilizes OpenCV for computer vision hit registration, while player inputs and game mechanics are driven by custom Arduino controllers. This is also my senior design project for my undergraduate degree.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=ew4bn0MpUDc&amp;t=1s"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/Tejasarus/Drone-Lazer-Tag"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -183,11 +183,11 @@
 								<li>Google Cloud</li>
 								<li>C++</li>
 								<li>Python</li>
-								<li>Web Development</li>
+								<li>IoT Dashboard Development</li>
 								<li>Computer Vision</li>
 								<li>PWM Servo Control</li>
 							</ul>
-							<p class="project-description">Winner of 'Best Hardware Hack' at the 2023 Cutie Hack Hackathon. A custom IoT smart home and security hub powered by a Raspberry Pi and Arduino. The system actuates custom door locks, lighting, and thermostats, while processing live camera feeds via OpenCV for facial recognition and utilizing pressure sensors for package detection. User control is handled via a custom web dashboard, IR remotes, and Google Assistant voice commands integrated through the Google Cloud API.</p>
+							<p class="project-description">Winner of 'Best Hardware Hack' at Cutie Hack 2023, this Raspberry Pi and Arduino-powered IoT hub actuates custom locks, lighting, and thermostats. The system features OpenCV facial recognition and pressure-based package detection, all controlled via a custom web dashboard, IR remotes, or voice via Google Assistant.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=B40CmGh8M6U"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://devpost.com/software/r-home"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-devpost" /></svg><span>Devpost</span></a></li>
@@ -204,9 +204,9 @@
 							<ul class="project-tech" aria-label="Technologies">
 								<li>Python</li>
 								<li>Computer Vision</li>
-								<li>Web Scraping</li>
+								<li>Google Sheets API</li>
 							</ul>
-							<p class="project-description">An automated Python script for trading card collection tracking and market analysis. The bot authenticates via OAuth2 to interface with the Google Sheets API, extracting user-provided card IDs. It then queries third-party REST APIs to retrieve real-time financial data, rarity, and game metadata, parsing the JSON responses to calculate total collection values and track duplicates. The enriched data is automatically formatted and written back into dynamically generated Google Sheets.</p>
+							<p class="project-description">A Python automation bot that queries Yugioh card IDs to extract real-time market pricing and metadata. The script parses card type, rarity, and price, and automatically populates the data into a dynamically formatted Google Spreadsheet.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://github.com/Tejasarus/YuGiOh-Card-Stats-Database"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
 							</ul>
@@ -224,10 +224,9 @@
 								<li>Computer Vision</li>
 								<li>Machine Learning</li>
 								<li>Google Cloud</li>
-								<li>HTTP/REST APIs</li>
-								<li>STMP/TLS</li>
+								<li>SMTP</li>
 							</ul>
-							<p class="project-description">A solar-powered, auto-sorting smart trash can. The system integrates computer vision, distributed IoT hardware, and LLM-driven analytics. A local client uses OpenCV and Google Cloud to classify waste as either landfill waste or recyclable, actuating Arduino-controlled servos to physically sort the trash. Simultaneously, a networked Raspberry Pi monitors bin capacity via ultrasonic sensors and triggers automated email alerts when full. Real-time telemetry is synced to a custom web dashboard that utilizes the OpenAI API to generate personalized waste management insights. Awarded 1st Place overall and 'Best Use of Google Cloud' out of 700+ participants at Citrus Hack 2023.</p>
+							<p class="project-description">Awarded 1st Place and 'Best Use of Google Cloud' out of 700+ participants at Citrus Hack 2023, this solar-powered IoT smart trash can automatically sorts recyclables from landfill waste. The system utilizes OpenCV and Google Cloud to classify waste and actuate Arduino-controlled servos. Simultaneously, a networked Raspberry Pi monitors bin capacity for email alerts and streams real-time telemetry to a web dashboard featuring OpenAI-driven insights.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=hfiSiSK9-W8"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/ethanr33/r-trash"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -236,7 +235,7 @@
 						</article>
 
 						<article class="project-card">
-							<img class="project-image" src="images/pong.webp" alt="" loading="lazy" decoding="async" />
+							<img class="project-image" src="images/pong.png" alt="Pong hardware prototype with its game display and tablet controls" loading="lazy" decoding="async" />
 							<header>
 								<h3>Pong</h3>
 								<p class="project-date">March 2023</p>
@@ -245,9 +244,9 @@
 								<li>C++</li>
 								<li>Raspberry Pi</li>
 								<li>Arduino</li>
-								<li>Web Controls</li>
+								<li>Flask</li>
 							</ul>
-							<p class="project-description">Pong using a custom web-based controller. A Raspberry Pi utilizes the Python Flask API to receive HTTP POST requests from a local Apache-hosted web client. The Pi processes and relays these inputs via Serial communication to an Arduino Mega, which handles game logic, LED scoreboards, and TFT screen rendering via Adafruit GFX. The system features multi-device multiplayer support and a single-player bot that utilizes predictive trajectory calculations (y=mx+b) combined with seeded randomization for balanced gameplay.</p>
+							<p class="project-description">A hardware-based Pong console controlled via a custom web interface, where a Raspberry Pi Flask server receives HTTP POST requests and routes inputs over Serial to an Arduino Mega. The Arduino manages LED scoreboards, TFT screen rendering via Adafruit GFX, and a single-player bot utilizing predictive trajectory calculations and seeded randomization.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://youtu.be/yoha_CzNoKA"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/Tejasarus/pong"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -265,9 +264,9 @@
 								<li>Python</li>
 								<li>C++</li>
 								<li>Arduino Uno</li>
-								<li>Sensors</li>
+								<li>SMTP</li>
 							</ul>
-							<p class="project-description">A solar-powered, autonomous environmental monitoring and emergency alert system designed for deployment in remote areas. An Arduino Uno running custom C++ firmware continuously monitors flame, smoke, and carbon monoxide sensors, transmitting telemetry over a serial interface to a Raspberry Pi 3B+. The Pi processes incoming sensor events using Python, triggering an onboard alarm and dispatching automated email alerts via SMTP. The system is powered by a 10,000 mAh rechargeable battery connected to an array of four series-wired solar panels, enabling off-grid operation. Awarded 'Best Hardware Hack' out of 500+ participants at Cutie Hack 2022.</p>
+							<p class="project-description">Winner of 'Best Hardware Hack' out of 500+ participants at Cutie Hack 2022, S.P.A.M.S is a solar-powered environmental monitoring system designed for off-grid emergency alerts. An Arduino Uno monitors flame, smoke, and CO sensors, streaming serial telemetry to a Python-based Raspberry Pi that triggers local alarms and dispatches email alerts via SMTP.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://github.com/Tejasarus/CutieHack2022"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
 								<li><a href="https://www.youtube.com/watch?v=2k1eNO2G5NY"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
@@ -286,9 +285,9 @@
 								<li>Beautiful Soup</li>
 								<li>FFMPEG</li>
 								<li>Discord API</li>
-								<li>Web Scraping</li>
+								<li>Audio Streaming</li>
 							</ul>
-							<p class="project-description">A self-hosted Discord music bot developed entirely in Python and deployed on a Raspberry Pi 3B+. Built using Discord.py and Asyncio, the bot accepts both text-based search queries and direct URLs, utilizing web scraping and regular expressions for song discovery, BeautifulSoup for metadata extraction, and yt-dlp with FFmpeg for audio streaming from YouTube and SoundCloud. Features include dynamic playback queue management, automated track progression, playback controls, and inactivity-based voice channel disconnection. The bot also integrates the OpenAI API (GPT-3.5 Turbo), enabling users to interact with an LLM directly through Discord commands. Accumulated over 5,000 hours of audio playback.</p>
+							<p class="project-description">A Python-based Discord music bot hosted on a Raspberry Pi, accumulating over 5,000 hours of active audio playback. It takes a plaintext query or link and utilizes yt-dlp, FFmpeg, and BeautifulSoup to parse metadata and stream audio from YouTube and SoundCloud. The bot features dynamic playback queue management and integrates the OpenAI API for ChatGPT interactions.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://github.com/Tejasarus/Botify-Discord-Music-Bot"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
 							</ul>
@@ -305,7 +304,7 @@
 								<li>Raspberry Pi</li>
 								<li>Servos</li>
 							</ul>
-							<p class="project-description">Won "Best Hardware Hack" in the 2021 UCR Cutie Hack Hackathon out of 138 teams. Automatically dispenses correct medicine for the day of the week at a specific time. It uses sirvos with containers to dispense the required medicine down a chute. Built with a Raspberry Pi and written in Python.</p>
+							<p class="project-description">Won "Best Hardware Hack" in the 2021 UCR Cutie Hack Hackathon out of 138 teams. Automatically dispenses correct medicine for the day of the week at a specific time. It uses servos with containers to dispense the required medicine down a chute. Built with a Raspberry Pi and written in Python.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=6B-FmjEEUOw"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/Tejasarus/AMD-Automatic-Medicine-Dispenser-"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -323,6 +322,7 @@
 								<li>Python</li>
 								<li>Raspberry Pi</li>
 								<li>Voice Control</li>
+								<li>Google Cloud</li>
 							</ul>
 							<p class="project-description">Solo winner of the “Best Hardware Hack” category in the 2021 CUNY Hackathon out of 600+ participants. Box of Help is a voice-activated device designed to contact the emergency contacts of people who are in a situation where they can’t call for help themselves. The project uses Google's Voice API for voice control and is powered using a Raspberry Pi and custom microphone and speaker modules. All code was written in Python.</p>
 							<ul class="project-links" aria-label="Project links">
@@ -358,9 +358,8 @@
 							<ul class="project-tech" aria-label="Technologies">
 								<li>Python</li>
 								<li>Raspberry Pi</li>
-								<li>Motion Sensing</li>
 							</ul>
-							<p class="project-description">A contactless way of giving Halloweeen candy. There is a motion sensor to the left of the device which would activate a motor to dispense candy (like a gumball machine). Controlled using a Raspberry Pi with Python.</p>
+							<p class="project-description">A touchless Halloween candy dispenser powered by a Raspberry Pi. Written in Python, a motion sensor detects when a user is nearby, automatically actuating a motor-driven mechanism to dispense candy.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="https://www.youtube.com/watch?v=8i9FJZ3Tz2c&amp;t=1s"><span class="icon brands fa-youtube" aria-hidden="true"></span><span>Video</span></a></li>
 								<li><a href="https://github.com/Tejasarus/Remote_Halloween_Candy_Dispenser"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a></li>
@@ -412,7 +411,7 @@
 								<li>NavMesh</li>
 								<li>Android</li>
 							</ul>
-							<p class="project-description">An Android and PC game where the player navigates through various mazes while avoiding the enemies chasing them down. Dozens of downloads from around the world. Features: Enemies are AI agents paired with NavMesh, allowing them to find the shortest path to the player. Custom music made by me. Custom assets made using Blender. Created using the Unity 3D Engine with C#.</p>
+							<p class="project-description">A cross-platform 3D maze survival game published internationally, developed in Unity with C#. The gameplay challenges players to evade hostile AI agents that utilize Unity's NavMesh for dynamic, shortest-path tracking. The project is entirely self-produced, featuring custom 3D assets modeled in Blender and an original soundtrack.</p>
 							<ul class="project-links" aria-label="Project links">
 								<li><a href="maze-run.html"><span class="icon solid fa-play" aria-hidden="true"></span><span>Play in browser</span></a></li>
 								<li><a href="https://tejasio.itch.io/mazerun"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#project-icon-itch" /></svg><span>itch.io</span></a></li>
