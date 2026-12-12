@@ -59,16 +59,21 @@ strips.forEach((strip, index) => {
 	strip.append(tileSet, tileSet.cloneNode(true));
 });
 
-const hero = document.getElementById('home');
-const homeLink = document.querySelector('.photo-nav a[href="#home"]');
-const portfolioLink = document.querySelector('.photo-nav a[href="#portfolio"]');
+const navLinks = [...document.querySelectorAll('.photo-nav a')];
+const sections = navLinks.map(link => document.querySelector(link.hash));
 
-new IntersectionObserver(([entry]) => {
-	const current = entry.isIntersecting ? homeLink : portfolioLink;
-	const inactive = entry.isIntersecting ? portfolioLink : homeLink;
-	current.setAttribute('aria-current', 'location');
-	inactive.removeAttribute('aria-current');
-}, { rootMargin: '-40% 0px -40% 0px' }).observe(hero);
+function updateNavigation() {
+	const midpoint = window.innerHeight / 2;
+	const index = sections.findIndex(section => section.getBoundingClientRect().bottom > midpoint);
+	const active = navLinks[index];
+	if (!active || active.hasAttribute('aria-current')) return;
+	navLinks.forEach(link => link.removeAttribute('aria-current'));
+	active.setAttribute('aria-current', 'location');
+}
+
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+updateNavigation();
 
 const galleryReveal = new IntersectionObserver((entries, observer) => {
 	for (const entry of entries) {
