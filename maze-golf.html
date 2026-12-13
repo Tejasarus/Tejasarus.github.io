@@ -40,20 +40,23 @@
     <a class="back-button" href="index.html#projects">Back to projects</a>
     <section aria-labelledby="title">
       <h1 id="title">Maze <span>Golf</span></h1>
-      <svg class="green" viewBox="0 0 320 172" aria-hidden="true">
-        <rect x="10" y="37" width="300" height="131" rx="19" fill="#143e38"/>
-        <rect x="10" y="30" width="300" height="130" rx="19" fill="#227456" stroke="#8ce7a5" stroke-width="4"/>
-        <path d="M75 30v51h56v36H84m-9 43v-43H45m124-87v47h42v39h-42m77 44V83h28" fill="none" stroke="#8ce7a5" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M42 83 48 51 71 100h40" fill="none" stroke="#eaffee" stroke-width="2" stroke-dasharray="3 5"/>
-        <ellipse cx="42" cy="90" rx="10" ry="5" fill="#15503e"/>
-        <circle cx="42" cy="85" r="9" fill="#c7e4df"/>
-        <circle cx="41" cy="83" r="7" fill="white"/>
-        <ellipse cx="263" cy="57" rx="13" ry="5" fill="#102022"/>
-        <path d="M263 57V4" stroke="white" stroke-width="3"/>
-        <path d="M264 4v26l34-13Z" fill="#ff7568"/>
-      </svg>
-      <p>Browser version coming soon</p>
+      <div class="controls">
+        <select aria-label="Course"></select>
+        <output id="shots"></output>
+        <button id="restart">Restart</button>
+      </div>
+      <div class="board">
+        <canvas aria-label="Drag backwards anywhere on the course and release to shoot the white ball into a gold hole."></canvas>
+        <div id="result" hidden>
+          <strong role="status"></strong>
+          <button id="start"></button>
+        </div>
+      </div>
+      <p>Pull back anywhere on the course, then release to shoot toward gold.</p>
+      <small>Browser adaptation using the original Android courses.</small>
     </section>
   </main>
+  <script src="assets/maze-golf/courses.js"></script>
+  <script src="assets/maze-golf/game.js"></script>
 </body>
 </html>
