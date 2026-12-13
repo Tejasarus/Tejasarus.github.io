@@ -688,6 +688,71 @@ html:not([data-theme-toggle-ready]) .landing-theme-toggle { display: none; }
 }
 .landing-theme-toggle:is(:hover, :focus-visible)::after { border-color: var(--accent); }
 
+.landing-nav:has(.landing-theme-toggle) {
+	--control-size: max(44px, 3em);
+	display: flex;
+	align-items: center;
+	justify-self: center;
+	column-gap: 0.75rem;
+	font-size: clamp(0.75rem, 1.65vw, 1.1rem);
+}
+
+.landing-nav:has(.landing-theme-toggle) .landing-prompt {
+	position: static;
+	transform: none;
+}
+
+.landing-menu {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	min-height: var(--control-size);
+	border: 1px solid var(--board-control-border);
+	border-radius: 12px;
+	background: var(--board-color);
+}
+
+.landing-nav .landing-menu ul {
+	flex-wrap: wrap;
+	padding-block: 0.2em;
+	border: 0;
+	background: transparent;
+}
+
+.landing-menu .landing-theme-toggle {
+	position: relative;
+	inset: auto;
+	transform: none;
+	flex: none;
+	font-size: inherit;
+	width: max(44px, 3.6em);
+	height: max(44px, 2.8em);
+	transition: none;
+}
+
+.landing-menu .landing-theme-toggle svg { width: 1.5em; height: 1.5em; }
+html:not([data-theme="light"]) .theme-moon,
+[data-theme="light"] .theme-sun { display: none; }
+.landing-nav .landing-theme-toggle::before { content: none; }
+.landing-menu .landing-theme-toggle::after {
+	content: "";
+	left: 0;
+	transform: translateY(-50%);
+	width: 1px;
+	height: 1.35em;
+	border: 0;
+	background: currentColor;
+	opacity: 0.45;
+}
+.landing-nav .landing-theme-toggle:focus-visible { outline: 2px solid var(--accent); }
+
+@media (max-width: 740px) {
+	.landing-nav:has(.landing-theme-toggle) {
+		column-gap: 0.5rem;
+		font-size: clamp(0.75rem, 2.65vw, 0.95rem);
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;
@@ -757,7 +822,7 @@ html[data-theme="light"] {
 	background: color-mix(in srgb, var(--board-color) 32%, transparent);
 	backdrop-filter: blur(3px);
 }
-[data-theme="light"] .landing-nav ul { background: var(--board-color); border-color: var(--board-control-border); }
+[data-theme="light"] .landing-nav > ul { background: var(--board-color); border-color: var(--board-control-border); }
 [data-theme="light"] .landing-nav [aria-current] { color: var(--accent); }
 [data-theme="light"] .landing-profile { text-shadow: 0 0 .85rem var(--board-color), 0 2px 4px var(--board-color); }
 [data-theme="light"] :is(.landing-profile .landing-email, .landing-profile .landing-location, .landing-nav [aria-disabled], .projects-board #copyright) { color: #51483a; }

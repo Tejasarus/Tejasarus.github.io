@@ -34,10 +34,6 @@
 				</svg>
 
 				<header class="landing" id="home">
-					<button class="landing-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-						<span class="icon solid fa-sun" aria-hidden="true"></span>
-						<span class="icon solid fa-moon" aria-hidden="true"></span>
-					</button>
 					<img class="landing-board landing-board-lower circuit-left" src="images/landing/landing-board.svg?v=10" alt="" />
 					<img class="landing-board landing-board-lower circuit-right" src="images/landing/landing-board.svg?v=10" alt="" />
 					<img class="landing-board landing-board-upper circuit-left" src="images/landing/landing-board.svg?v=10" alt="" />
@@ -45,13 +41,24 @@
 
 					<nav class="landing-nav" aria-label="Portfolio">
 						<span class="landing-prompt" aria-hidden="true">$</span>
-						<ul>
-							<li><a href="#home" aria-current="page">/home</a></li>
-							<li><a href="#projects">projects</a></li>
-							<li><a href="experience.html">experience</a></li>
-							<li><a href="photography.html">photos</a></li>
-							<li><span aria-disabled="true">keyboards</span></li>
-						</ul>
+						<div class="landing-menu">
+							<ul>
+								<li><a href="#home" aria-current="page">/home</a></li>
+								<li><a href="#projects">projects</a></li>
+								<li><a href="experience.html">experience</a></li>
+								<li><a href="photography.html">photos</a></li>
+								<li><span aria-disabled="true">keyboards</span></li>
+							</ul>
+							<button class="landing-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+								<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+									<g class="theme-sun">
+										<circle cx="12" cy="12" r="4.6" />
+										<path d="M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4.2 4.2l2.2 2.2 M17.6 17.6l2.2 2.2 M4.2 19.8l2.2-2.2 M17.6 6.4l2.2-2.2" />
+									</g>
+									<path class="theme-moon" stroke-width="1.15" d="M20.66 14.45A9 9 0 0 1 9.55 3.34a9 9 0 1 0 11.11 11.11Z" />
+								</svg>
+							</button>
+						</div>
 					</nav>
 
 					<div class="landing-profile">
