@@ -177,6 +177,35 @@ body {
 	text-align: center;
 }
 
+main.photo-portfolio .photo-portfolio-heading {
+	display: grid;
+	align-items: center;
+	gap: 0.75rem;
+	max-width: 92rem;
+}
+
+.photo-back {
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0 1rem;
+	border: 1px solid #ffffff40;
+	border-radius: 2rem;
+	background: #ffffff0d;
+	color: inherit;
+	text-decoration: none;
+}
+
+.photo-back:is(:hover, :focus-visible) { background: #ffffff24; }
+
+@media (min-width: 50rem) {
+	main.photo-portfolio .photo-portfolio-heading {
+		grid-template-columns: 12rem 1fr 12rem;
+	}
+}
+
 .photo-portfolio-heading :is(h1, h2) {
 	margin: 0;
 	font-size: clamp(2.1rem, 4vw, 3.25rem);
@@ -264,7 +293,11 @@ body {
 	text-decoration: none;
 }
 
-.photo-gallery-card { min-height: 14rem; aspect-ratio: 1.5; }
+.photo-gallery-card {
+	width: 100%;
+	min-height: 14rem;
+	aspect-ratio: 1.5;
+}
 
 .photo-gallery-card img,
 .photo-album-grid img {
