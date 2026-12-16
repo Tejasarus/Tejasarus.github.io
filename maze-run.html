@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze Run | Tejas Shah</title>
+  <link rel="icon" type="image/png" href="assets/maze-run/cube-icon.png">
+  <link rel="stylesheet" href="assets/shoo/shoo.css">
+  <link rel="stylesheet" href="assets/css/browser-game.css">
+  <link rel="stylesheet" href="assets/maze-run/maze-run.css">
+  <script src="assets/maze-run/levels.js" defer></script>
+  <script src="assets/js/maze-run.js" defer></script>
+</head>
+<body class="maze-run">
+  <div class="maze-cubes" aria-hidden="true">
+    <span class="cube-fall" style="--x: 5.1%; --size: 35px; --duration: 47s; --delay: -5.30s; --drift: 6px; --rx: 27deg; --ry: 83deg; --rz: -27deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 19.8%; --size: 23px; --duration: 39s; --delay: -3.55s; --drift: -5px; --rx: -54deg; --ry: 27deg; --rz: 33deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 32.1%; --size: 24px; --duration: 38s; --delay: -3.74s; --drift: -1px; --rx: 5deg; --ry: 57deg; --rz: 31deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 50.1%; --size: 39px; --duration: 43s; --delay: -5.36s; --drift: 2px; --rx: 23deg; --ry: 94deg; --rz: -37deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 66.8%; --size: 37px; --duration: 35s; --delay: -4.31s; --drift: -10px; --rx: -45deg; --ry: 67deg; --rz: -32deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 78.1%; --size: 34px; --duration: 40s; --delay: -3.21s; --drift: 9px; --rx: 9deg; --ry: 86deg; --rz: -13deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 93.1%; --size: 22px; --duration: 35s; --delay: -4.48s; --drift: -4px; --rx: 31deg; --ry: 30deg; --rz: -9deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 1.5%; --size: 30px; --duration: 37s; --delay: -10.13s; --drift: 7px; --rx: 7deg; --ry: 83deg; --rz: 43deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 18.9%; --size: 37px; --duration: 48s; --delay: -13.20s; --drift: 9px; --rx: -50deg; --ry: 77deg; --rz: 44deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 32.4%; --size: 37px; --duration: 43s; --delay: -9.91s; --drift: -7px; --rx: -14deg; --ry: 79deg; --rz: 17deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 51.4%; --size: 38px; --duration: 47s; --delay: -12.76s; --drift: -10px; --rx: 0deg; --ry: 72deg; --rz: 30deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 65.4%; --size: 36px; --duration: 46s; --delay: -12.85s; --drift: -1px; --rx: 36deg; --ry: 53deg; --rz: 5deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 77.8%; --size: 32px; --duration: 47s; --delay: -11.55s; --drift: 0px; --rx: -17deg; --ry: 88deg; --rz: -3deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 93.7%; --size: 20px; --duration: 39s; --delay: -10.23s; --drift: -8px; --rx: -31deg; --ry: 76deg; --rz: -15deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 1.2%; --size: 24px; --duration: 46s; --delay: -18.70s; --drift: -2px; --rx: 19deg; --ry: 78deg; --rz: 38deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 17.0%; --size: 26px; --duration: 47s; --delay: -19.11s; --drift: -10px; --rx: 28deg; --ry: 63deg; --rz: 21deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 34.2%; --size: 27px; --duration: 40s; --delay: -15.53s; --drift: 8px; --rx: -43deg; --ry: 52deg; --rz: -45deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 48.6%; --size: 23px; --duration: 44s; --delay: -18.37s; --drift: -9px; --rx: 38deg; --ry: 57deg; --rz: 24deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 64.8%; --size: 27px; --duration: 41s; --delay: -17.02s; --drift: -8px; --rx: -37deg; --ry: 22deg; --rz: -16deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 79.8%; --size: 26px; --duration: 35s; --delay: -13.47s; --drift: -3px; --rx: 47deg; --ry: 72deg; --rz: -33deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 93.9%; --size: 37px; --duration: 39s; --delay: -15.87s; --drift: -6px; --rx: 26deg; --ry: 33deg; --rz: -9deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 5.2%; --size: 38px; --duration: 47s; --delay: -27.01s; --drift: -5px; --rx: 30deg; --ry: 55deg; --rz: -40deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 17.8%; --size: 33px; --duration: 39s; --delay: -21.75s; --drift: 9px; --rx: -19deg; --ry: 34deg; --rz: 37deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 32.6%; --size: 28px; --duration: 40s; --delay: -21.63s; --drift: -7px; --rx: -30deg; --ry: 18deg; --rz: -9deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 48.7%; --size: 25px; --duration: 45s; --delay: -24.84s; --drift: 8px; --rx: 7deg; --ry: 30deg; --rz: 12deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 65.6%; --size: 30px; --duration: 42s; --delay: -22.01s; --drift: -3px; --rx: 16deg; --ry: 28deg; --rz: -31deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 77.9%; --size: 19px; --duration: 43s; --delay: -23.38s; --drift: 6px; --rx: 28deg; --ry: 39deg; --rz: 18deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 96.8%; --size: 27px; --duration: 42s; --delay: -23.38s; --drift: 1px; --rx: -14deg; --ry: 91deg; --rz: 34deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 4.8%; --size: 26px; --duration: 34s; --delay: -22.64s; --drift: 8px; --rx: 34deg; --ry: 17deg; --rz: -31deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 19.4%; --size: 31px; --duration: 34s; --delay: -24.44s; --drift: -7px; --rx: 34deg; --ry: 41deg; --rz: 30deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 33.9%; --size: 32px; --duration: 47s; --delay: -33.54s; --drift: 7px; --rx: 30deg; --ry: 26deg; --rz: 1deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 47.2%; --size: 29px; --duration: 37s; --delay: -25.52s; --drift: 10px; --rx: 27deg; --ry: 92deg; --rz: -38deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 65.7%; --size: 34px; --duration: 34s; --delay: -23.18s; --drift: -2px; --rx: 4deg; --ry: 51deg; --rz: -10deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 81.0%; --size: 23px; --duration: 42s; --delay: -28.53s; --drift: -5px; --rx: 13deg; --ry: 63deg; --rz: 13deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 95.3%; --size: 37px; --duration: 44s; --delay: -29.65s; --drift: 2px; --rx: -50deg; --ry: 88deg; --rz: 26deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 3.4%; --size: 32px; --duration: 48s; --delay: -38.73s; --drift: 6px; --rx: -12deg; --ry: 29deg; --rz: -38deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 20.6%; --size: 39px; --duration: 39s; --delay: -33.08s; --drift: -8px; --rx: 17deg; --ry: 69deg; --rz: -10deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 31.8%; --size: 26px; --duration: 47s; --delay: -39.37s; --drift: 2px; --rx: 35deg; --ry: 47deg; --rz: 9deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 47.7%; --size: 27px; --duration: 45s; --delay: -36.24s; --drift: -4px; --rx: 37deg; --ry: 64deg; --rz: 2deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 65.1%; --size: 30px; --duration: 37s; --delay: -31.85s; --drift: 3px; --rx: -38deg; --ry: 82deg; --rz: -9deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 82.5%; --size: 25px; --duration: 40s; --delay: -33.73s; --drift: -5px; --rx: 28deg; --ry: 88deg; --rz: -34deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="cube-fall" style="--x: 93.9%; --size: 26px; --duration: 41s; --delay: -35.22s; --drift: 1px; --rx: -47deg; --ry: 24deg; --rz: -19deg"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  </div>
+  <main>
+    <a class="back-button" href="index.html#maze-run">Back to projects</a>
+    <h1 class="game-title"><img class="maze-logo" src="assets/maze-run/logo.png" alt="Maze Run" width="724" height="137"></h1>
+    <p class="notice"><strong>NOTICE:</strong> This is a 2D browser recreation uses maze layouts recovered from the original Windows build. <a href="https://tejasio.itch.io/mazerun">Click here to go to the Windows download page</a>.</p>
+    <div class="scoreboard">
+      <label>Level <select id="level"></select></label>
+      <span class="score-pill">Time <output id="time" aria-live="off">0.0s</output></span>
+    </div>
+    <div class="field" tabindex="-1" aria-label="Maze Run playfield">
+      <canvas aria-label="Maze with a gold player, red enemies, and a green exit">Canvas is required to play Maze Run.</canvas>
+      <div class="overlay" id="overlay">
+        <p id="status" role="status">Reach the green exit before the enemies catch you.</p>
+        <p id="instructions">Use the arrow keys, WASD, or the on-screen directions.</p>
+        <p id="final-score" hidden></p>
+        <button id="start" type="button">Play</button>
+      </div>
+    </div>
+    <div class="directions" aria-label="Movement controls">
+      <button type="button" data-key="arrowleft" aria-label="Move left">&#8592;</button>
+      <button type="button" data-key="arrowup" aria-label="Move up">&#8593;</button>
+      <button type="button" data-key="arrowdown" aria-label="Move down">&#8595;</button>
+      <button type="button" data-key="arrowright" aria-label="Move right">&#8594;</button>
+    </div>
+  </main>
+</body>
+</html>
