@@ -2,12 +2,7 @@
 
 (() => {
   const root = document.documentElement;
-  const preferenceKey = 'portfolio-theme';
-  try {
-    if (localStorage.getItem(preferenceKey) === 'light') root.dataset.theme = 'light';
-  } catch {
-    // The toggle still works if storage is unavailable.
-  }
+  root.dataset.theme = Math.random() < 0.5 ? 'light' : 'dark';
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.landing-theme-toggle');
@@ -22,11 +17,6 @@
     function toggleTheme() {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       updateLabel();
-      try {
-        localStorage.setItem(preferenceKey, root.dataset.theme);
-      } catch {
-        // Keep the selected theme for the current page.
-      }
     }
 
     button.addEventListener('click', () => {
