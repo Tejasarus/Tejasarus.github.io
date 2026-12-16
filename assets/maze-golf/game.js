@@ -5,10 +5,33 @@ const ctx = canvas.getContext('2d');
 const board = canvas.parentElement;
 const select = document.querySelector('select');
 const shots = document.querySelector('#shots');
+const swingStatus = document.querySelector('#swing-status');
+const swingMessages = {
+  ready: 'Ready to shoot · Drag back to aim',
+  aiming: 'Aiming · Release to shoot',
+  rolling: 'Ball rolling · Wait for green',
+  finished: ''
+};
+
+function swingState() {
+  if (!result.hidden) return 'finished';
+  if (vx || vy) return 'rolling';
+  return drag ? 'aiming' : 'ready';
+}
 const result = document.querySelector('#result');
 const next = document.querySelector('#start');
 const hit = new Audio('assets/maze-golf/hit.wav');
-hit.volume = 0.35;
+const particles = [];
+const trail = [];
+const trailDuration = .14;
+let trailTime = 0;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function playHit(volume) {
+  hit.volume = volume;
+  hit.currentTime = 0;
+  hit.play().catch(() => {});
+}
 const radius = 0.25;
 let course, walls, left, topEdge, width, height, x, y, vx, vy, remaining, drag, frame;
 
@@ -18,6 +41,8 @@ document.querySelector('#restart').onclick = reset;
 
 function reset() {
   cancelAnimationFrame(frame);
+  particles.length = 0;
+  trail.length = 0;
   result.hidden = true;
   drag = null;
   course = courses[select.selectedIndex];
@@ -45,7 +70,23 @@ function reset() {
   board.style.aspectRatio = width + ' / ' + height;
   board.style.width = 'min(100%, max(' + (360*width/height) + 'px, ' + (65*width/height) + 'svh))';
   resize();
+  pulseGoals();
 }
+
+function pulseGoals() {
+  if (reducedMotion.matches || !result.hidden) return;
+  frame = requestAnimationFrame(() => {
+    draw();
+    pulseGoals();
+  });
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (vx || vy || particles.length) return;
+  cancelAnimationFrame(frame);
+  draw();
+  pulseGoals();
+});
 
 function resize() {
   canvas.width = Math.round(board.clientWidth * devicePixelRatio);
@@ -61,6 +102,11 @@ function circle(cx, cy, r, color) {
 }
 
 function draw() {
+  const state = swingState();
+  if (board.dataset.swing !== state) {
+    board.dataset.swing = state;
+    swingStatus.textContent = swingMessages[state];
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.scale(canvas.width/width, -canvas.height/height);
@@ -72,8 +118,11 @@ function draw() {
     ctx.fillRect(-w/2, -h/2, w, h);
     ctx.restore();
   }
+  const pulse = reducedMotion.matches ? 0 : Math.sin(performance.now() * Math.PI / 900);
   for (const [hx, hy] of course.holes) {
-    circle(hx, hy, .48, '#ffe00044');
+    ctx.globalAlpha = .27 + .1 * pulse;
+    circle(hx, hy, .48 + .09 * pulse, '#ffe000');
+    ctx.globalAlpha = 1;
     circle(hx, hy, radius, '#ffe000');
   }
   if (drag) {
@@ -88,11 +137,26 @@ function draw() {
     ctx.restore();
     circle(x+drag.dx, y+drag.dy, .1, '#92e9de');
   }
+  if (!reducedMotion.matches) {
+    for (const point of trail) {
+      const life = 1 - (trailTime - point.time) / trailDuration;
+      ctx.globalAlpha = .24 * life;
+      circle(point.x, point.y, radius * life, 'white');
+    }
+  }
+  for (const p of particles) {
+    ctx.globalAlpha = p.life;
+    circle(p.x, p.y, .065 * p.life, 'white');
+  }
+  ctx.globalAlpha = 1;
+  if (state === 'ready') {
+    ctx.beginPath();
+    ctx.arc(x, y, radius + .11, 0, 2*Math.PI);
+    ctx.lineWidth = .045;
+    ctx.strokeStyle = '#8ce7a5';
+    ctx.stroke();
+  }
   circle(x, y, radius, 'white');
-  circle(x-.08, y+.05, .034, '#111');
-  circle(x+.08, y+.05, .034, '#111');
-  ctx.fillStyle = '#111';
-  ctx.fillRect(x-.1, y-.09, .2, .02);
 }
 
 function finish(won) {
@@ -109,6 +173,22 @@ function finish(won) {
 
 const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
 
+function wallImpact(nx, ny, speed) {
+  const strength = Math.min(1, speed / 18);
+  playHit(.08 + .2 * strength);
+  if (reducedMotion.matches) return;
+  const normal = Math.atan2(ny, nx);
+  for (let i = 0; i < 9; i++) {
+    const angle = normal + (i + Math.random() - 4.5) * .32;
+    const velocity = (2 + 4 * strength) * (.5 + Math.random() * .5);
+    particles.push({
+      x: x - radius * nx, y: y - radius * ny,
+      vx: Math.cos(angle) * velocity, vy: Math.sin(angle) * velocity,
+      life: 1
+    });
+  }
+}
+
 // Resolve the ball against the nearest point in the wall's local coordinates.
 function bounce({cx, cy, w, h, c, s}) {
   const u = (x-cx)*c + (y-cy)*s;
@@ -121,12 +201,19 @@ function bounce({cx, cy, w, h, c, s}) {
   y += ny*(radius-distance);
   const speed = vx*nx + vy*ny;
   if (speed < 0) {
+    wallImpact(nx, ny, -speed);
     vx -= 1.8*speed*nx;
     vy -= 1.8*speed*ny;
   }
 }
 
 function step(dt) {
+  // Sample by distance so slow shots don't build up a bright spot.
+  const last = trail[trail.length - 1];
+  if (!reducedMotion.matches && (!last || Math.hypot(x-last.x, y-last.y) >= .1)) {
+    trail.push({x, y, time: trailTime});
+  }
+  trailTime += dt;
   vx /= 1+dt;
   vy /= 1+dt;
   x += vx*dt;
@@ -138,6 +225,7 @@ function step(dt) {
   }
   if (x < left || x > left+width || y > topEdge || y < topEdge-height) {
     [x, y] = course.ball;
+    trail.length = 0;
     vx = vy = 0;
   }
   if (Math.hypot(vx, vy) < .15) {
@@ -151,31 +239,40 @@ function step(dt) {
 function shoot() {
   remaining--;
   shots.value = remaining + (remaining === 1 ? ' shot left' : ' shots left');
-  hit.currentTime = 0;
-  hit.play().catch(() => {});
+  playHit(.35);
+  cancelAnimationFrame(frame);
   let previous = performance.now();
+  let moving = true;
   function animate(now) {
-    let elapsed = Math.min(.05, (now-previous)/1000);
+    let elapsed = Math.max(0, Math.min(.05, (now-previous)/1000));
     previous = now;
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * elapsed;
+      p.y += p.vy * elapsed;
+      p.life -= elapsed / .32;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
     // Small substeps keep maximum-power shots from passing through thin walls.
-    while (elapsed > 0) {
+    while (moving && elapsed > 0) {
       const dt = Math.min(elapsed, 1/480);
-      if (!step(dt)) {
-        draw();
-        return;
-      }
+      moving = step(dt);
       elapsed -= dt;
     }
+    while (trail.length && trailTime - trail[0].time >= trailDuration) trail.shift();
+    if (!moving) trail.length = 0;
     draw();
-    frame = requestAnimationFrame(animate);
+    if (moving || particles.length) frame = requestAnimationFrame(animate);
+    else pulseGoals();
   }
   frame = requestAnimationFrame(animate);
 }
 
 canvas.onpointerdown = e => {
-  if (drag || vx || vy || !result.hidden || e.button !== 0) return;
+  if (swingState() !== 'ready' || e.button !== 0) return;
   canvas.setPointerCapture(e.pointerId);
   drag = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0};
+  draw();
 };
 
 function aim(e) {
@@ -209,3 +306,16 @@ canvas.onpointerup = e => {
 
 reset();
 new ResizeObserver(resize).observe(board);
+
+const intro = document.querySelector('.golf-intro');
+if (reducedMotion.matches) {
+  intro.remove();
+} else {
+  const dismiss = () => intro.remove();
+  intro.addEventListener('pointerdown', dismiss);
+  intro.addEventListener('animationend', dismiss);
+  document.querySelector('main').addEventListener('focusin', dismiss, {once: true});
+  // Count time spent loading the course toward the intro.
+  const elapsed = intro.querySelector('svg').getCurrentTime();
+  setTimeout(() => intro.classList.add('ready'), Math.max(0, 1050 - elapsed * 1000));
+}

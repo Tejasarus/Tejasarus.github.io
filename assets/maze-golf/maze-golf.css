@@ -12,13 +12,31 @@ section {
   padding: .5rem 0;
 }
 
-h1 {
+h1, .intro-title {
   margin: 0;
   font: 400 clamp(1.8rem, 6svh, 4rem)/1.25 Rockbitz, monospace;
   text-shadow: 0 .06em #34645d, 0 .11em #071516;
 }
 
-h1 span { color: #8ce7a5; }
+h1 span, .intro-title span { color: #8ce7a5; }
+.golf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #163637, #071516 75%);
+}
+.golf-intro svg {
+  display: block;
+  width: min(78vw, 22rem, 100svh);
+  margin-top: 1.25rem;
+}
+.golf-intro.ready { animation: reveal-course .22s ease-out forwards; }
+@keyframes reveal-course {
+  to { opacity: 0; visibility: hidden; }
+}
 .controls {
   display: flex;
   justify-content: space-between;
@@ -26,6 +44,16 @@ h1 span { color: #8ce7a5; }
   margin: 1rem auto .75rem;
   max-width: 32rem;
   font-size: clamp(.8rem, 3.4vw, 1rem);
+}
+#shots {
+  padding: .4rem clamp(.35rem, 2vw, .8rem);
+  border: 2px solid #ffe000;
+  border-radius: .4rem;
+  background: #282409;
+  color: #ffed80;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 .7rem #ffe00026;
 }
 #restart {
   font: inherit;
@@ -37,6 +65,24 @@ h1 span { color: #8ce7a5; }
 }
 button, select { cursor: pointer; min-height: 44px; }
 .board { position: relative; margin: 0 auto .75rem; }
+#swing-status {
+  min-height: 1.5em;
+  color: #8ce7a5;
+}
+#swing-status:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-right: .55em;
+  vertical-align: .08em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 .55em currentColor;
+}
+.board[data-swing="rolling"] + #swing-status { color: #ffda75; }
+.board[data-swing="rolling"] canvas { cursor: default; }
+.board[data-swing="aiming"] + #swing-status { color: #92e9de; }
 canvas {
   display: block;
   width: 100%;
@@ -55,7 +101,6 @@ canvas {
   background: #071516de;
   font-size: 1.2rem;
 }
-small { display: block; margin-top: .45rem; color: #aac4bf; }
 p { margin: 0; font-weight: 600; color: #b8e6df; }
 
 .clubs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
@@ -82,5 +127,5 @@ p { margin: 0; font-weight: 600; color: #b8e6df; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clubs { display: none; }
+  .clubs, .golf-intro { display: none; }
 }

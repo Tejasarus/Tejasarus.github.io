@@ -10,6 +10,22 @@
   <link rel="stylesheet" href="assets/maze-golf/maze-golf.css">
 </head>
 <body>
+  <div class="golf-intro" role="status" aria-label="Loading Maze Golf">
+    <div aria-hidden="true">
+      <div class="intro-title">Maze <span>Golf</span></div>
+      <svg viewBox="0 0 320 112" fill="none">
+        <path d="M10 10H310V102H10Z M98 10V48 M202 64V102"
+              stroke="#92e9de" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M32 28L98 94 174 18 244 88 288 44"
+              stroke="#92e9de" stroke-opacity=".48" stroke-width="2" stroke-dasharray="3 6"/>
+        <circle cx="288" cy="44" r="16" fill="#ffe000" opacity=".25"/>
+        <circle cx="288" cy="44" r="8" fill="#ffe000"/>
+        <circle r="6" fill="white">
+          <animateMotion path="M32 28L98 94 174 18 244 88 288 44" dur="1s" fill="freeze"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
   <div class="clubs" aria-hidden="true">
     <i style="--x: 4%; --time: 26s; --delay: -3.25s; --angle: 0deg"></i>
     <i style="--x: 41%; --time: 33s; --delay: -13.75s; --angle: 71deg"></i>
@@ -40,6 +56,7 @@
     <a class="back-button" href="index.html#projects">Back to projects</a>
     <section aria-labelledby="title">
       <h1 id="title">Maze <span>Golf</span></h1>
+      <p class="notice"><strong>NOTICE:</strong> This browser recreation uses courses recovered by decompiling the original Android APK.</p>
       <div class="controls">
         <select aria-label="Course"></select>
         <output id="shots"></output>
@@ -52,8 +69,7 @@
           <button id="start"></button>
         </div>
       </div>
-      <p>Pull back anywhere on the course, then release to shoot toward gold.</p>
-      <small>Browser adaptation using the original Android courses.</small>
+      <p id="swing-status" role="status"></p>
     </section>
   </main>
   <script src="assets/maze-golf/courses.js"></script>
