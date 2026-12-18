@@ -1,9 +1,11 @@
 'use strict';
 
 const boards = [
-  {name: 'Rainy75 v1', switches: 'Creampaca Frankenswitches', keycaps: 'Drop MT3 Jasmine', photos: ['03292', '03281'], top: 0},
-  {name: 'Rainy75 v1', switches: 'Kailh Cocoa', keycaps: 'Drop MT3 Solarized Dark', photos: ['03285', '03289'], top: 1},
-  {name: 'RK61', switches: 'Kailh Cocoa', keycaps: 'Drop + Matt3o MT3 /dev/tty', photos: ['03295', '03300'], top: 1}
+  {name: 'Wobkey Rainy75 v1', switches: 'Creampaca Frankenswitches', keycaps: 'Drop MT3 Jasmine', photos: ['03292', '03281'], top: 0},
+  {name: 'Wobkey Rainy75 v1', switches: 'Kailh Cocoa', keycaps: 'Drop MT3 Solarized Dark', photos: ['03285', '03289'], top: 1},
+  {name: 'Royal Kludge RK61', switches: 'Kailh Cocoa', keycaps: 'Drop + Matt3o MT3 /dev/tty', photos: ['03295', '03300'], top: 1},
+  {name: 'Keychron K6', photos: []},
+  {name: 'CIDOO ABM066', photos: []}
 ];
 const dialog = document.querySelector('dialog');
 const content = document.querySelector('#content');
@@ -14,10 +16,12 @@ function viewName(board, angle) {
 }
 
 function photo(board, angle, className = '') {
+  if (!board.photos.length) return '<span class="photo-placeholder">photos coming soon</span>';
   return `<img class="${className}" src="images/keyboards/DSC${board.photos[angle]}.jpg" alt="${board.name}, ${viewName(board, angle)}">`;
 }
 
 function specs(board) {
+  if (!board.switches && !board.keycaps) return '<small>Description coming soon</small>';
   return `<small>Switches: ${board.switches}</small>
     <small>Keycaps: ${board.keycaps}</small>`;
 }
@@ -36,6 +40,13 @@ document.querySelector('.cards').addEventListener('click', event => {
   const board = boards[card.dataset.board];
   let angle = 0;
   title.textContent = board.name;
+  if (!board.photos.length) {
+    dialog.onkeydown = null;
+    content.innerHTML = photo(board, 0) + specs(board);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    return;
+  }
   content.innerHTML = `
     <div class="detail-actions">
       <button aria-label="Previous photo">&larr;</button>
