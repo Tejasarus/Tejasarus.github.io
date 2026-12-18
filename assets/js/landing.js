@@ -1,3 +1,10 @@
+// Local static previews require the filename, while production serves /keyboards.
+if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+	document.querySelectorAll('a[href="keyboards"]').forEach(link => {
+		link.href = 'keyboards.html';
+	});
+}
+
 const landing = document.querySelector('.landing');
 const board = landing.closest('.board-scene');
 const pointerGrid = board.querySelector('.landing-pointer-grid');
