@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tejas Shah’s Keyboards</title>
+  <link rel="stylesheet" href="assets/css/keyboards.css">
+  <script src="assets/js/keyboards.js" defer></script>
+  <script src="assets/js/section-links.js" defer></script>
+</head>
+<body id="home">
+  <header>
+    <a class="back" href="/">← Back to portfolio</a>
+    <nav aria-label="Keyboards">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#collection">Collection</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <picture class="scene">
+        <source media="(min-width: 901px)" srcset="images/keyboards/hero-shadow.png">
+        <img src="images/keyboards/DSC03281.jpg" alt="Cream and sage keyboard in slanting sunlight" fetchpriority="high">
+      </picture>
+      <h1>Tejas Shah’s<br><span>Keyboards</span></h1>
+    </section>
+    <section id="collection">
+      <h2>My Collection</h2>
+      <div class="cards"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="panel-title">
+    <div class="heading"><h2 id="panel-title"></h2><button aria-label="Close" id="close">×</button></div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
