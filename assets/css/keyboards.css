@@ -51,7 +51,8 @@ h2 { font-size: 1.9em; }
 .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4em; }
 .card { color: var(--text); display: flex; flex-direction: column; text-align: left; background: linear-gradient(120deg,#202224,#17191a); border: 1px solid var(--line); border-radius: 1.1em; overflow: hidden; }
 .card:hover { border-color: var(--accent); }
-.card img { display: block; width: 100%; aspect-ratio: 1.65; object-fit: cover; }
+.card img, .photo-placeholder { display: block; width: 100%; aspect-ratio: 1.65; object-fit: cover; }
+.photo-placeholder { display: grid; place-items: center; background: #17191a; color: var(--text); }
 .card img[src$="DSC03285.jpg"] { object-position: center 82%; }
 .caption { position: relative; display: block; padding: .6em 1.35em .85em; }
 .caption strong { display: block; font-size: 1.28em; letter-spacing: -.02em; }
